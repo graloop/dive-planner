@@ -1,5 +1,5 @@
 'use strict';
-/* global document, location, history, Option, prompt, confirm */
+/* global window, document, location, history, Option, confirm, AbortController */
 // Dive Planner web UI. Vanilla JS, no build step, works offline on a LAN.
 // The engine works in metres, bar and litres; everything here converts at the
 // edges with the same constants as dive_core::units.
@@ -16,8 +16,13 @@ const state = {
   profile: null,
   cylinders: [],
   ponies: [],
-  blocks: [], // [{depth_m, minutes}]
-  planSeq: 0,
+  // [{depth_m, minutes, depth_in?, depth_unit?}]: depth_in keeps exactly what
+  // the diver typed (in depth_unit) so a re-render never rounds their entry.
+  blocks: [],
+  planName: '', // saved plan the blocks came from, for the slate title
+  planEdited: false,
+  lastResult: null, // {r, req} of the last good calculation
+  gasDirty: true, // Gas / MOD tab needs refreshing before it is shown
   customName: { plan: null, prof: null },
   formUnits: null, // units the profile form is currently displayed in
   lastImport: null,
@@ -97,8 +102,8 @@ function gasName(g) {
   return `EAN${o2}`;
 }
 
-async function api(method, path, body, raw) {
-  const opts = { method, headers: {} };
+async function api(method, path, body, { raw = false, signal } = {}) {
+  const opts = { method, headers: {}, signal };
   if (body !== undefined) {
     if (raw) {
       opts.body = body;
@@ -142,6 +147,20 @@ function showError(el, msg) {
   el.textContent = msg || '';
   el.classList.toggle('hidden', !msg);
 }
+
+// One in-flight request per key: starting a new one aborts the old one, so an
+// out-of-order response can never overwrite newer results.
+const inflight = {};
+function freshSignal(key) {
+  if (inflight[key]) inflight[key].abort();
+  inflight[key] = new AbortController();
+  return inflight[key].signal;
+}
+function cancel(key) {
+  if (inflight[key]) inflight[key].abort();
+  inflight[key] = null;
+}
+const isAbort = (e) => e && e.name === 'AbortError';
 
 function debounce(fn, ms) {
   let t = null;
@@ -189,6 +208,7 @@ function selectTab(name) {
     s.hidden = s.id !== 'tab-' + name;
   });
   store('tab', name);
+  if (name === 'gas') refreshGasTab();
   if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
 }
 
@@ -362,35 +382,60 @@ function defaultBlocks() {
       ];
 }
 
+/** What to show in a block's depth input: the diver's own entry when it was
+ * typed in the current unit, otherwise the converted value rounded sensibly. */
+function depthShown(b, u) {
+  if (b.depth_in != null && b.depth_unit === u.units.depth) return b.depth_in;
+  return Number.isFinite(b.depth_m) ? u.inDepth(b.depth_m) : '';
+}
+
 function renderBlocks() {
   const u = P();
   const ol = $('#blocks');
-  ol.innerHTML = '';
-  state.blocks.forEach((b, i) => {
-    const li = document.createElement('li');
-    li.className = 'block';
-    li.innerHTML = `
-      <span class="num">${i + 1}</span>
-      <input type="number" inputmode="decimal" min="0" step="any" aria-label="Block ${i + 1} depth (${u.depthLabel})" value="${u.inDepth(b.depth_m)}" data-k="depth">
-      <input type="number" inputmode="decimal" min="0" step="any" aria-label="Block ${i + 1} minutes" value="${round(b.minutes, 1)}" data-k="minutes">
+  const n = state.blocks.length;
+  ol.innerHTML = state.blocks
+    .map(
+      (b, i) => `<li class="block" data-index="${i}">
+      <span class="num" aria-hidden="true">${i + 1}</span>
+      <input type="number" inputmode="decimal" min="0" step="any" aria-label="Block ${i + 1} depth (${u.depthLabel})" value="${esc(depthShown(b, u))}" data-k="depth">
+      <input type="number" inputmode="decimal" min="0" step="any" aria-label="Block ${i + 1} minutes" value="${Number.isFinite(b.minutes) ? b.minutes : ''}" data-k="minutes">
       <span class="tools">
         <button type="button" class="icon-btn" data-act="up" aria-label="Move block ${i + 1} up" ${i === 0 ? 'disabled' : ''}>↑</button>
-        <button type="button" class="icon-btn" data-act="down" aria-label="Move block ${i + 1} down" ${i === state.blocks.length - 1 ? 'disabled' : ''}>↓</button>
-        <button type="button" class="icon-btn remove" data-act="remove" aria-label="Remove block ${i + 1}" ${state.blocks.length === 1 ? 'disabled' : ''}>✕</button>
-      </span>`;
-    li.dataset.index = i;
-    ol.append(li);
-  });
+        <button type="button" class="icon-btn" data-act="down" aria-label="Move block ${i + 1} down" ${i === n - 1 ? 'disabled' : ''}>↓</button>
+        <button type="button" class="icon-btn remove" data-act="remove" aria-label="Remove block ${i + 1}" ${n === 1 ? 'disabled' : ''}>✕</button>
+      </span></li>`,
+    )
+    .join('');
+}
+
+/** Blocks as the API wants them (no UI-only fields). */
+const plainBlocks = () => state.blocks.map((b) => ({ depth_m: b.depth_m, minutes: b.minutes }));
+
+function blocksChanged() {
+  state.planEdited = true;
+  storeDraft();
+  schedulePlan();
+}
+
+function storeDraft() {
+  store('blocks', state.blocks);
+  store('plan', { name: state.planName, edited: state.planEdited });
 }
 
 function onBlocksInput(e) {
   const input = e.target.closest('input');
   if (!input) return;
-  const i = +input.closest('.block').dataset.index;
+  const b = state.blocks[+input.closest('.block').dataset.index];
   const v = num(input);
-  if (input.dataset.k === 'depth') state.blocks[i].depth_m = P().fromDepth(v);
-  else state.blocks[i].minutes = v;
-  schedulePlan();
+  input.removeAttribute('aria-invalid');
+  if (input.dataset.k === 'depth') {
+    b.depth_m = P().fromDepth(v);
+    b.depth_in = input.value;
+    b.depth_unit = P().units.depth;
+  } else {
+    b.minutes = v;
+  }
+  blocksChanged();
 }
 
 function onBlocksClick(e) {
@@ -398,11 +443,20 @@ function onBlocksClick(e) {
   if (!btn) return;
   const i = +btn.closest('.block').dataset.index;
   const b = state.blocks;
-  if (btn.dataset.act === 'up' && i > 0) [b[i - 1], b[i]] = [b[i], b[i - 1]];
-  if (btn.dataset.act === 'down' && i < b.length - 1) [b[i + 1], b[i]] = [b[i], b[i + 1]];
-  if (btn.dataset.act === 'remove' && b.length > 1) b.splice(i, 1);
+  const act = btn.dataset.act;
+  let focusIdx = i;
+  if (act === 'up' && i > 0) [b[i - 1], b[i]] = [b[i], b[i - 1]];
+  if (act === 'down' && i < b.length - 1) [b[i + 1], b[i]] = [b[i], b[i + 1]];
+  if (act === 'remove' && b.length > 1) b.splice(i, 1);
+  if (act === 'up') focusIdx = i - 1;
+  if (act === 'down') focusIdx = i + 1;
   renderBlocks();
-  schedulePlan();
+  // keep keyboard focus on the moved block's button (or the next row after a removal)
+  const row = $$('#blocks .block')[Math.min(focusIdx, b.length - 1)];
+  const target = row && $(`[data-act="${act}"]`, row);
+  if (target && !target.disabled) target.focus();
+  else if (row) $('input', row).focus();
+  blocksChanged();
 }
 
 function addBlock() {
@@ -412,7 +466,9 @@ function addBlock() {
     : 18;
   state.blocks.push({ depth_m: P().fromDepth(P().inDepth(depth)), minutes: 10 });
   renderBlocks();
-  schedulePlan();
+  const inputs = $$('#blocks .block:last-child input');
+  if (inputs[0]) inputs[0].focus();
+  blocksChanged();
 }
 
 function setPlanDefaults() {
@@ -426,18 +482,30 @@ function setPlanDefaults() {
 
 function planRequest() {
   const u = P();
-  for (const b of state.blocks) {
-    if (!(b.depth_m > 0)) throw new Error('Every block needs a depth greater than zero');
-    if (!(b.minutes >= 0)) throw new Error('Every block needs a time (minutes)');
-  }
+  const rows = $$('#blocks .block');
+  state.blocks.forEach((b, i) => {
+    const [d, m] = rows[i] ? $$('input', rows[i]) : [];
+    if (!(b.depth_m > 0)) {
+      if (d) d.setAttribute('aria-invalid', 'true');
+      throw new Error(`Block ${i + 1} needs a depth greater than zero`);
+    }
+    if (!(b.minutes >= 0)) {
+      if (m) m.setAttribute('aria-invalid', 'true');
+      throw new Error(`Block ${i + 1} needs a time in minutes`);
+    }
+  });
   const gas = planGas.get();
   const cyl = planCyl.get();
-  const start = u.fromPressure(num($('#plan-start')));
-  const sac = u.fromVolume(num($('#plan-sac')));
+  const startEl = $('#plan-start');
+  const sacEl = $('#plan-sac');
+  const start = u.fromPressure(num(startEl));
+  const sac = u.fromVolume(num(sacEl));
+  startEl.toggleAttribute('aria-invalid', !(start > 0));
+  sacEl.toggleAttribute('aria-invalid', !(sac > 0));
   if (!(start > 0)) throw new Error('Enter a start pressure');
   if (!(sac > 0)) throw new Error('Enter your SAC');
   return {
-    blocks: state.blocks.map((b) => ({ depth_m: b.depth_m, minutes: b.minutes })),
+    blocks: plainBlocks(),
     gas,
     cylinder: {
       name: cyl.name,
@@ -449,46 +517,80 @@ function planRequest() {
   };
 }
 
-const schedulePlan = debounce(runPlan, 300);
+const schedulePlan = debounce(runPlan, 250);
+
+/** Shows (or clears) the plan error and dims results that no longer match the inputs. */
+function planFailed(msg, status) {
+  showError($('#plan-error'), msg);
+  const stale = !!msg && !!state.lastResult;
+  $('#result-body').classList.toggle('stale', stale);
+  $('#slate-stale').classList.toggle('hidden', !stale);
+  if (msg) {
+    $('#plan-status').textContent = state.lastResult
+      ? `${status} Results below are for your previous inputs.`
+      : status;
+  }
+}
 
 async function runPlan() {
-  store('blocks', state.blocks);
   let req;
   try {
     req = planRequest();
   } catch (e) {
-    showError($('#plan-error'), e.message);
-    $('#plan-status').textContent = 'Fix the highlighted input to recalculate.';
+    cancel('plan');
+    planFailed(e.message, 'Fix the highlighted input to recalculate.');
     return;
   }
-  const seq = ++state.planSeq;
+  const signal = freshSignal('plan');
   $('#plan-status').textContent = 'Calculating…';
+  $('#result-body').setAttribute('aria-busy', 'true');
   try {
-    const r = await api('POST', '/api/plan', req);
-    if (seq !== state.planSeq) return;
-    showError($('#plan-error'), '');
-    renderPlan(r);
-    $('#plan-status').textContent =
-      `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    const r = await api('POST', '/api/plan', req, { signal });
+    if (signal.aborted) return;
+    state.lastResult = { r, req };
+    planFailed('');
+    renderPlan(r, req);
+    $('#plan-status').textContent = planSummary(r);
   } catch (e) {
-    if (seq !== state.planSeq) return;
-    showError($('#plan-error'), e.message);
-    $('#plan-status').textContent = 'Could not calculate this plan.';
+    if (isAbort(e) || signal.aborted) return;
+    const why =
+      e.status === 422 || e.status === 400
+        ? `Can't plan this dive: ${e.message}`
+        : e.status
+          ? `Server error: ${e.message}`
+          : `Cannot reach the dive planner server (${e.message}).`;
+    planFailed(why, 'Not calculated.');
+  } finally {
+    if (!signal.aborted) $('#result-body').removeAttribute('aria-busy');
   }
+}
+
+/** One sentence for the live region: the numbers a diver checks first. */
+function planSummary(r) {
+  const u = P();
+  const g = r.gas;
+  const parts = [
+    `${fmtNum(r.runtime_min, 0)} min to ${u.depth(r.max_depth_m)}`,
+    `end ${u.pressure(g.end_bar)}`,
+    g.turn_pressure_bar != null ? `turn ${u.pressure(g.turn_pressure_bar)}` : null,
+    g.sufficient ? 'enough gas' : 'NOT enough gas',
+  ].filter(Boolean);
+  const bad = r.warnings.filter((w) => w.severity !== 'info').length;
+  if (bad) parts.push(`${bad} warning${bad > 1 ? 's' : ''}`);
+  return parts.join(' · ') + '.';
 }
 
 const RULE_NAMES = { thirds: 'Rule of thirds', halves: 'Rule of halves', fixed: 'Fixed reserve' };
 const PHASES = { descent: 'Descent', ascent: 'Ascent', safety_stop: 'Safety stop' };
 
-function renderPlan(r) {
+function renderPlan(r, req) {
   const u = P();
   const g = r.gas;
   const L = r.limits;
   const b = r.bailout;
 
   // Warnings
-  const order = { danger: 0, warning: 1, info: 2 };
-  const ws = [...r.warnings].sort((a, c) => order[a.severity] - order[c.severity]);
+  const ws = [...r.warnings].sort((a, c) => SEV_ORDER[a.severity] - SEV_ORDER[c.severity]);
   $('#warnings').innerHTML = ws
     .map(
       (w) => `
@@ -570,7 +672,7 @@ function renderPlan(r) {
   // Segments table
   const rows = r.segments
     .map((s) => {
-      const phase = s.kind === 'level' ? `Block ${s.block_index + 1}` : PHASES[s.kind];
+      const phase = segPhase(s);
       const depth =
         s.from_m === s.to_m
           ? u.depth(s.from_m)
@@ -597,6 +699,69 @@ function renderPlan(r) {
       <td>${u.volume(g.used_l)} · ${u.pressure(g.used_bar)}</td><td>${u.pressure(g.end_bar)}</td><td></td><td></td></tr></tfoot>`;
 
   renderChart(r);
+  renderSlate(r, req);
+}
+
+const SEV_ORDER = { danger: 0, warning: 1, info: 2 };
+const segPhase = (s) => (s.kind === 'level' ? `Block ${s.block_index + 1}` : PHASES[s.kind]);
+
+/** The printable dive slate: compact, high contrast, only what is needed underwater. */
+function renderSlate(r, req) {
+  const u = P();
+  const g = r.gas;
+  const L = r.limits;
+  const b = r.bailout;
+  const p = state.profile;
+  const title = state.planName
+    ? `${state.planName}${state.planEdited ? ' (edited)' : ''}`
+    : 'Dive plan';
+  $('#slate-title').textContent = title;
+  $('#slate-date').textContent = new Date().toLocaleDateString();
+  const stop = p.safety_stop;
+  $('#slate-setup').textContent = [
+    L.gas_name,
+    req.cylinder.name,
+    `start ${u.pressure(req.start_pressure_bar)}`,
+    `SAC ${u.sac(req.sac_l_min)}`,
+    `ppO₂ ${fmtNum(L.max_ppo2, 1)}`,
+    RULE_NAMES[g.rule.kind] || 'Reserve',
+    stop ? `stop ${u.depth(stop.depth_m)} × ${fmtNum(stop.minutes, 0)} min` : 'no safety stop',
+  ].join(' · ');
+  const key = (label, value, cls = '') =>
+    `<div class="slate-key ${cls}"><span>${label}</span><strong>${value}</strong></div>`;
+  $('#slate-keys').innerHTML = [
+    key('Turn', g.turn_pressure_bar != null ? u.pressure(g.turn_pressure_bar) : '—'),
+    key('Reserve', u.pressure(g.reserve_bar)),
+    key('End', u.pressure(g.end_bar), g.end_bar < g.reserve_bar ? 'bad' : ''),
+    key('MOD', u.depth(L.mod_m)),
+    key('Max depth', u.depth(r.max_depth_m)),
+    key('Runtime', `${fmtNum(r.runtime_min, 0)} min`),
+  ].join('');
+  const rows = r.segments
+    .map((s) => {
+      const depth =
+        s.from_m === s.to_m
+          ? fmtNum(u.toDepth(s.to_m), u.depthDec)
+          : `${fmtNum(u.toDepth(s.from_m), u.depthDec)}→${fmtNum(u.toDepth(s.to_m), u.depthDec)}`;
+      const ndl =
+        s.kind !== 'level' ? '' : s.ndl_min == null ? '∞' : fmtNum(Math.floor(s.ndl_min), 0);
+      return `<tr class="${s.kind === 'level' ? 'level' : ''}"><td>${esc(segPhase(s))}</td><td>${depth}</td>
+        <td>${fmtNum(s.minutes, 1)}</td><td>${fmtNum(s.runtime_min, 0)}</td>
+        <td>${fmtNum(u.toPressure(s.pressure_after_bar), u.pressureDec)}</td><td>${ndl}</td></tr>`;
+    })
+    .join('');
+  $('#slate-table').innerHTML = `<thead><tr><th>Phase</th><th>Depth ${u.depthLabel}</th><th>Min</th>
+    <th>Run</th><th>${u.pressureLabel} after</th><th>NDL</th></tr></thead><tbody>${rows}</tbody>`;
+  $('#slate-bailout').textContent =
+    `Bailout: ${u.volume(b.required_l)} to surface from ${u.depth(b.from_depth_m)} ` +
+    `at ${u.sac(b.stressed_sac_l_min)} · pony: ${b.recommended_pony || 'larger than standard ponies'}` +
+    (g.sufficient ? '' : ` · NOT ENOUGH GAS: needs ${u.pressure(g.required_start_bar)} to start`);
+  const ws = [...r.warnings].sort((a, c) => SEV_ORDER[a.severity] - SEV_ORDER[c.severity]);
+  $('#slate-warnings').innerHTML = ws.length
+    ? ws
+        .map((w) => `<li><strong>${esc(w.severity.toUpperCase())}</strong> ${esc(w.message)}</li>`)
+        .join('')
+    : '<li>No warnings.</li>';
 }
 
 function niceStep(range, target) {
@@ -688,7 +853,7 @@ function renderChart(r) {
     const label = `${fmtNum(t, 1)} min · ${u.depth(d)}`;
     const txt = $('text', tip);
     txt.textContent = label;
-    const tw = label.length * 7 + 14;
+    const tw = label.length * (svg.clientWidth < 500 ? 9.5 : 7) + 14;
     const tx = Math.min(Math.max(hx - tw / 2, ml), ml + pw - tw);
     const ty = hy + 34 > mt + ph ? hy - 34 : hy + 10;
     $('rect', tip).setAttribute('width', tw);
@@ -710,9 +875,12 @@ function renderChart(r) {
 function renderSavedPlans() {
   const sel = $('#saved-plan');
   const plans = state.profile.plans || [];
+  const cur = state.planName;
   sel.innerHTML = plans.length ? '' : '<option value="">None saved yet</option>';
   plans.forEach((p, i) => sel.append(new Option(p.name, String(i))));
-  $('#load-plan').disabled = $('#delete-plan').disabled = !plans.length;
+  const idx = plans.findIndex((p) => p.name === cur);
+  if (idx >= 0) sel.value = String(idx);
+  sel.disabled = $('#load-plan').disabled = $('#delete-plan').disabled = !plans.length;
 }
 
 async function saveProfile(p, msg) {
@@ -722,49 +890,90 @@ async function saveProfile(p, msg) {
   return saved;
 }
 
+function savedError(msg) {
+  showError($('#saved-error'), msg);
+}
+
 async function savePlanAs() {
-  const name = (prompt('Name for this plan:', '') || '').trim();
-  if (!name) return;
+  const input = $('#plan-name');
+  const name = input.value.trim();
+  savedError('');
+  if (!name) {
+    input.setAttribute('aria-invalid', 'true');
+    savedError('Type a name for this plan, then save.');
+    input.focus();
+    return;
+  }
+  input.removeAttribute('aria-invalid');
+  const blocks = plainBlocks();
+  if (!blocks.every((b) => b.depth_m > 0 && b.minutes >= 0)) {
+    savedError('Fix the depth blocks before saving.');
+    return;
+  }
+  const plans = state.profile.plans || [];
+  if (plans.some((x) => x.name === name) && !confirm(`Replace the saved plan “${name}”?`)) return;
+  // send the whole profile back, with this plan replacing any of the same name
   const p = structuredClone(state.profile);
-  p.plans = (p.plans || []).filter((x) => x.name !== name);
-  p.plans.push({
-    name,
-    blocks: state.blocks.map((b) => ({ depth_m: b.depth_m, minutes: b.minutes })),
-  });
+  p.plans = plans.filter((x) => x.name !== name).concat([{ name, blocks }]);
+  const btn = $('#save-plan');
+  btn.disabled = true;
   try {
     await saveProfile(p, `Saved “${name}”`);
+    state.planName = name;
+    state.planEdited = false;
+    storeDraft();
     renderSavedPlans();
-    $('#saved-plan').value = String(state.profile.plans.findIndex((x) => x.name === name));
+    if (state.lastResult) renderSlate(state.lastResult.r, state.lastResult.req);
   } catch (e) {
-    toast(e.message, true);
+    savedError(`Could not save: ${e.message}`);
+  } finally {
+    btn.disabled = false;
   }
 }
 
 function loadPlan() {
-  const i = $('#saved-plan').value;
-  const plan = state.profile.plans[+i];
+  const plan = (state.profile.plans || [])[+$('#saved-plan').value];
   if (!plan) return;
-  state.blocks = plan.blocks.map((b) => ({ ...b }));
+  savedError('');
+  state.blocks = plan.blocks.map((b) => ({ depth_m: b.depth_m, minutes: b.minutes }));
+  state.planName = plan.name;
+  state.planEdited = false;
+  $('#plan-name').value = plan.name;
   renderBlocks();
+  storeDraft();
   schedulePlan();
   toast(`Loaded “${plan.name}”`);
 }
 
 async function deletePlan() {
   const i = +$('#saved-plan').value;
-  const plan = state.profile.plans[i];
-  if (!plan || !confirm(`Delete “${plan.name}”?`)) return;
+  const plan = (state.profile.plans || [])[i];
+  if (!plan || !confirm(`Delete the saved plan “${plan.name}”?`)) return;
   const p = structuredClone(state.profile);
   p.plans.splice(i, 1);
+  savedError('');
   try {
     await saveProfile(p, `Deleted “${plan.name}”`);
+    if (state.planName === plan.name) {
+      state.planName = '';
+      storeDraft();
+    }
     renderSavedPlans();
   } catch (e) {
-    toast(e.message, true);
+    savedError(`Could not delete: ${e.message}`);
   }
 }
 
 // ------------------------------------------------------------------ gas tab
+
+/** The Gas / MOD tab is only computed when it is shown (fewer requests on a phone). */
+function refreshGasTab() {
+  if (!state.profile || !state.gasDirty) return;
+  state.gasDirty = false;
+  renderModTable();
+  runMod();
+  runBest();
+}
 
 const scheduleMod = debounce(runMod, 250);
 const scheduleBest = debounce(runBest, 250);
@@ -775,14 +984,19 @@ async function runMod() {
   const gas = $('#mod-gas').value.trim();
   const ppo2 = num($('#mod-ppo2'));
   if (!gas) {
+    cancel('mod');
     out.innerHTML = '';
     return;
   }
+  const signal = freshSignal('mod');
   try {
     const r = await api(
       'GET',
       `/api/mod?gas=${encodeURIComponent(gas)}&ppo2=${encodeURIComponent(ppo2)}`,
+      undefined,
+      { signal },
     );
+    if (signal.aborted) return;
     out.innerHTML = `
       <div class="big">${u.depth(r.mod_m)}</div>
       <div class="sub">${esc(r.gas_name)} MOD at ppO₂ ${fmtNum(r.ppo2, 2)}</div>
@@ -792,6 +1006,7 @@ async function runMod() {
         ${r.hypoxic ? `<dt>Min depth (hypoxic)</dt><dd class="text-bad">${u.depth(r.min_depth_m)}</dd>` : ''}
       </dl>`;
   } catch (e) {
+    if (isAbort(e) || signal.aborted) return;
     out.innerHTML = `<p class="text-bad">${esc(e.message)}</p>`;
   }
 }
@@ -802,14 +1017,19 @@ async function runBest() {
   const d = num($('#bm-depth'));
   const ppo2 = num($('#bm-ppo2'));
   if (!Number.isFinite(d)) {
+    cancel('best');
     out.innerHTML = '';
     return;
   }
+  const signal = freshSignal('best');
   try {
     const r = await api(
       'GET',
       `/api/best-mix?depth_m=${encodeURIComponent(u.fromDepth(d))}&ppo2=${encodeURIComponent(ppo2)}`,
+      undefined,
+      { signal },
     );
+    if (signal.aborted) return;
     out.innerHTML = `
       <div class="big">${r.recommended ? esc(r.recommended) : '—'}</div>
       <div class="sub">richest nitrox for ${u.depth(r.depth_m)} at ppO₂ ${fmtNum(r.ppo2, 2)}</div>
@@ -819,6 +1039,7 @@ async function runBest() {
       </dl>
       ${r.note ? `<p class="sub">${esc(r.note)}</p>` : ''}`;
   } catch (e) {
+    if (isAbort(e) || signal.aborted) return;
     out.innerHTML = `<p class="text-bad">${esc(e.message)}</p>`;
   }
 }
@@ -965,9 +1186,8 @@ function applyProfile() {
   setPlanDefaults();
   $('#mod-ppo2').value = state.profile.max_ppo2;
   $('#bm-ppo2').value = state.profile.max_ppo2;
-  renderModTable();
-  runMod();
-  runBest();
+  state.gasDirty = true;
+  if (!$('#tab-gas').hidden) refreshGasTab();
   if (state.lastImport) renderImport(state.lastImport);
   schedulePlan();
 }
@@ -1014,7 +1234,7 @@ async function uploadUddf() {
   try {
     const fd = new FormData();
     fd.append('file', file, file.name);
-    await api('POST', '/api/import/uddf', fd, true);
+    await api('POST', '/api/import/uddf', fd, { raw: true });
     state.lastImport = await api('GET', '/api/import/last');
     renderImport(state.lastImport);
     toast(`Imported ${state.lastImport.report.dives.length} dive(s)`);
@@ -1116,6 +1336,22 @@ function onImportClick(e) {
 
 // ------------------------------------------------------------------ boot
 
+/** The unsaved blocks from the last visit (localStorage), or null. */
+function restoreBlocks() {
+  const saved = load('blocks');
+  if (!Array.isArray(saved) || !saved.length || saved.length > 50) return null;
+  const n = (v) => (typeof v === 'number' ? v : NaN); // JSON turns NaN into null
+  const blocks = saved.filter((b) => b && typeof b === 'object');
+  if (blocks.length !== saved.length) return null;
+  return blocks.map((b) => ({
+    depth_m: n(b.depth_m),
+    minutes: n(b.minutes),
+    ...(typeof b.depth_in === 'string' && (b.depth_unit === 'ft' || b.depth_unit === 'm')
+      ? { depth_in: b.depth_in, depth_unit: b.depth_unit }
+      : {}),
+  }));
+}
+
 async function boot() {
   $$('.tabs button').forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.tab)));
   $$('[data-goto]').forEach((a) =>
@@ -1148,11 +1384,13 @@ async function boot() {
   }
   planCyl.fill();
   profCyl.fill();
-  const saved = load('blocks');
-  state.blocks =
-    Array.isArray(saved) && saved.length && saved.every((b) => b && typeof b.depth_m === 'number')
-      ? saved
-      : defaultBlocks();
+  state.blocks = restoreBlocks() || defaultBlocks();
+  const draft = load('plan');
+  if (draft && typeof draft.name === 'string') {
+    state.planName = draft.name;
+    state.planEdited = !!draft.edited;
+    $('#plan-name').value = draft.name;
+  }
 
   applyProfile();
 
@@ -1161,7 +1399,7 @@ async function boot() {
   $('#blocks').addEventListener('click', onBlocksClick);
   $('#add-block').addEventListener('click', addBlock);
   $('.plan-inputs').addEventListener('input', (e) => {
-    if (!e.target.closest('#blocks')) schedulePlan();
+    if (!e.target.closest('#blocks, .saved')) schedulePlan();
   });
   $('.plan-inputs').addEventListener('change', (e) => {
     if (!e.target.closest('#blocks, .saved')) schedulePlan();
@@ -1173,6 +1411,13 @@ async function boot() {
   $('#save-plan').addEventListener('click', savePlanAs);
   $('#load-plan').addEventListener('click', loadPlan);
   $('#delete-plan').addEventListener('click', deletePlan);
+  $('#plan-name').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      savePlanAs();
+    }
+  });
+  $('#print-slate').addEventListener('click', () => window.print());
 
   // gas tab
   ['#mod-gas', '#mod-ppo2'].forEach((s) => $(s).addEventListener('input', scheduleMod));
