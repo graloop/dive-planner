@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Dive Planner</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" />
+          <path d="M10 14 L22 40 L36 40 L46 30 L54 30" />
+        </svg>
+        <div>
+          <h1>Dive Planner</h1>
+          <p class="tagline">Gas and limits for solo, no-stop dives</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="plan" aria-selected="true">Plan</button>
+        <button role="tab" data-tab="gas" aria-selected="false">Gas / MOD</button>
+        <button role="tab" data-tab="profile" aria-selected="false">Profile</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============================================================ PLAN -->
+      <section id="tab-plan" class="tab" role="tabpanel">
+        <div class="plan-layout">
+          <div class="panel plan-inputs">
+            <h2>Depth blocks</h2>
+            <p class="hint">
+              Time spent at each depth. Descent, ascent and the safety stop are added for you.
+            </p>
+            <div class="blocks-head">
+              <span>#</span><span>Depth (<span data-unit="depth"></span>)</span><span>Minutes</span
+              ><span></span>
+            </div>
+            <ol id="blocks" class="blocks"></ol>
+            <button type="button" id="add-block" class="btn secondary wide">
+              + Add depth block
+            </button>
+
+            <div class="saved">
+              <label for="saved-plan">Saved plans</label>
+              <div class="row">
+                <select id="saved-plan">
+                  <option value="">None saved yet</option>
+                </select>
+                <button type="button" id="load-plan" class="btn secondary">Load</button>
+              </div>
+              <div class="row">
+                <button type="button" id="save-plan" class="btn secondary">Save as…</button>
+                <button type="button" id="delete-plan" class="btn ghost">Delete</button>
+              </div>
+            </div>
+
+            <h2>Gas and cylinder</h2>
+            <div class="field">
+              <label for="plan-gas-mode">Gas</label>
+              <div class="row gas-row">
+                <select id="plan-gas-mode" class="gas-mode">
+                  <option value="air">Air</option>
+                  <option value="nitrox">Nitrox (EANx)</option>
+                  <option value="trimix">Trimix (Tx)</option>
+                </select>
+                <label class="inline gas-o2"
+                  ><span>O₂ %</span
+                  ><input
+                    id="plan-o2"
+                    type="number"
+                    inputmode="decimal"
+                    min="1"
+                    max="100"
+                    step="1"
+                    value="32"
+                /></label>
+                <label class="inline gas-he"
+                  ><span>He %</span
+                  ><input
+                    id="plan-he"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="99"
+                    step="1"
+                    value="0"
+                /></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="plan-cyl">Cylinder</label>
+              <select id="plan-cyl" class="cyl-select"></select>
+              <div id="plan-cyl-custom" class="row custom-cyl hidden">
+                <label class="inline"
+                  ><span class="cyl-cap-label">Capacity</span
+                  ><input id="plan-cyl-cap" type="number" inputmode="decimal" min="0" step="any"
+                /></label>
+                <label class="inline"
+                  ><span>Working (<span data-unit="pressure"></span>)</span
+                  ><input id="plan-cyl-wp" type="number" inputmode="decimal" min="0" step="any"
+                /></label>
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="plan-start">Start pressure (<span data-unit="pressure"></span>)</label>
+                <input id="plan-start" type="number" inputmode="decimal" min="0" step="any" />
+              </div>
+              <div class="field">
+                <label for="plan-sac">SAC (<span data-unit="sac"></span>)</label>
+                <input id="plan-sac" type="number" inputmode="decimal" min="0" step="any" />
+              </div>
+            </div>
+            <p class="hint">
+              Max ppO₂, reserve rule, safety stop, rates and water type come from your
+              <a href="#profile" data-goto="profile">profile</a>.
+            </p>
+            <button type="button" id="reset-plan" class="btn ghost wide">
+              Reset gas, cylinder and SAC to profile
+            </button>
+          </div>
+
+          <div class="plan-results" aria-live="polite">
+            <div id="plan-status" class="status-line">Calculating…</div>
+            <div id="plan-error" class="alert danger hidden"></div>
+            <ul id="warnings" class="warnings"></ul>
+            <div id="cards" class="cards"></div>
+            <div class="panel">
+              <h2>Depth profile</h2>
+              <div id="chart" class="chart"></div>
+            </div>
+            <div class="panel">
+              <h2>Segments</h2>
+              <div class="table-wrap"><table id="segments" class="data"></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ GAS -->
+      <section id="tab-gas" class="tab" role="tabpanel" hidden>
+        <div class="grid-2">
+          <div class="panel">
+            <h2>Maximum operating depth</h2>
+            <div class="row two">
+              <div class="field">
+                <label for="mod-gas">Mix</label>
+                <input
+                  id="mod-gas"
+                  type="text"
+                  value="EAN32"
+                  autocapitalize="characters"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="air, ean32, 36, tx18/45"
+                />
+              </div>
+              <div class="field">
+                <label for="mod-ppo2">ppO₂ limit</label>
+                <input
+                  id="mod-ppo2"
+                  type="number"
+                  inputmode="decimal"
+                  min="0.2"
+                  max="2"
+                  step="0.1"
+                  value="1.4"
+                />
+              </div>
+            </div>
+            <div id="mod-result" class="calc-result"></div>
+          </div>
+          <div class="panel">
+            <h2>Best nitrox for a depth</h2>
+            <div class="row two">
+              <div class="field">
+                <label for="bm-depth">Depth (<span data-unit="depth"></span>)</label>
+                <input
+                  id="bm-depth"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  value="30"
+                />
+              </div>
+              <div class="field">
+                <label for="bm-ppo2">ppO₂ limit</label>
+                <input
+                  id="bm-ppo2"
+                  type="number"
+                  inputmode="decimal"
+                  min="0.2"
+                  max="2"
+                  step="0.1"
+                  value="1.4"
+                />
+              </div>
+            </div>
+            <div id="bm-result" class="calc-result"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Common mixes</h2>
+          <p class="hint">Using your profile's water type and altitude.</p>
+          <div class="table-wrap"><table id="mod-table" class="data"></table></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ PROFILE -->
+      <section id="tab-profile" class="tab" role="tabpanel" hidden>
+        <form id="profile-form" class="panel" novalidate>
+          <h2>Profile defaults</h2>
+          <p class="hint">Saved on this server and used for every plan.</p>
+
+          <fieldset>
+            <legend>Units</legend>
+            <div class="row three">
+              <div class="field">
+                <label for="u-depth">Depth</label>
+                <select id="u-depth">
+                  <option value="ft">feet</option>
+                  <option value="m">metres</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="u-pressure">Pressure</label>
+                <select id="u-pressure">
+                  <option value="psi">psi</option>
+                  <option value="bar">bar</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="u-volume">Volume</label>
+                <select id="u-volume">
+                  <option value="cuft">cu ft</option>
+                  <option value="l">litres</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Gas, cylinder and breathing</legend>
+            <div class="field">
+              <label for="prof-gas-mode">Gas</label>
+              <div class="row gas-row">
+                <select id="prof-gas-mode" class="gas-mode">
+                  <option value="air">Air</option>
+                  <option value="nitrox">Nitrox (EANx)</option>
+                  <option value="trimix">Trimix (Tx)</option>
+                </select>
+                <label class="inline gas-o2"
+                  ><span>O₂ %</span
+                  ><input
+                    id="prof-o2"
+                    type="number"
+                    inputmode="decimal"
+                    min="1"
+                    max="100"
+                    step="1"
+                    value="32"
+                /></label>
+                <label class="inline gas-he"
+                  ><span>He %</span
+                  ><input
+                    id="prof-he"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="99"
+                    step="1"
+                    value="0"
+                /></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="prof-cyl">Cylinder</label>
+              <select id="prof-cyl" class="cyl-select"></select>
+              <div id="prof-cyl-custom" class="row custom-cyl hidden">
+                <label class="inline"
+                  ><span class="cyl-cap-label">Capacity</span
+                  ><input id="prof-cyl-cap" type="number" inputmode="decimal" min="0" step="any"
+                /></label>
+                <label class="inline"
+                  ><span>Working (<span data-funit="pressure"></span>)</span
+                  ><input id="prof-cyl-wp" type="number" inputmode="decimal" min="0" step="any"
+                /></label>
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="prof-start">Start pressure (<span data-funit="pressure"></span>)</label>
+                <input id="prof-start" type="number" inputmode="decimal" min="0" step="any" />
+              </div>
+              <div class="field">
+                <label for="prof-sac">SAC (<span data-funit="sac"></span>)</label>
+                <input id="prof-sac" type="number" inputmode="decimal" min="0" step="any" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Limits and reserve</legend>
+            <div class="row two">
+              <div class="field">
+                <label for="prof-ppo2">Max ppO₂ (working)</label>
+                <input
+                  id="prof-ppo2"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  max="1.6"
+                  step="0.1"
+                />
+              </div>
+              <div class="field">
+                <label for="prof-gf">GF high (%) for the no-stop check</label>
+                <input id="prof-gf" type="number" inputmode="numeric" min="30" max="100" step="1" />
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="prof-reserve">Reserve rule</label>
+                <select id="prof-reserve">
+                  <option value="thirds">Rule of thirds</option>
+                  <option value="halves">Rule of halves</option>
+                  <option value="fixed">Fixed reserve pressure</option>
+                </select>
+              </div>
+              <div class="field" id="prof-reserve-fixed-field">
+                <label for="prof-reserve-fixed"
+                  >Reserve (<span data-funit="pressure"></span>)</label
+                >
+                <input
+                  id="prof-reserve-fixed"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                />
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="prof-stress">Stressed SAC factor (bailout)</label>
+                <input
+                  id="prof-stress"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  max="5"
+                  step="0.1"
+                />
+              </div>
+              <div class="field">
+                <label for="prof-problem">Problem-solving time at depth (min)</label>
+                <input
+                  id="prof-problem"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="30"
+                  step="0.5"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Profile shape and environment</legend>
+            <label class="check"><input id="prof-stop-on" type="checkbox" /> Safety stop</label>
+            <div class="row two">
+              <div class="field">
+                <label for="prof-stop-depth">Stop depth (<span data-funit="depth"></span>)</label>
+                <input id="prof-stop-depth" type="number" inputmode="decimal" min="0" step="any" />
+              </div>
+              <div class="field">
+                <label for="prof-stop-min">Stop minutes</label>
+                <input id="prof-stop-min" type="number" inputmode="decimal" min="0" step="0.5" />
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="prof-descent"
+                  >Descent rate (<span data-funit="depth"></span>/min)</label
+                >
+                <input id="prof-descent" type="number" inputmode="decimal" min="0" step="any" />
+              </div>
+              <div class="field">
+                <label for="prof-ascent">Ascent rate (<span data-funit="depth"></span>/min)</label>
+                <input id="prof-ascent" type="number" inputmode="decimal" min="0" step="any" />
+              </div>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label for="prof-water">Water</label>
+                <select id="prof-water">
+                  <option value="salt">Salt (1030 kg/m³)</option>
+                  <option value="en13319">EN 13319 (1020 kg/m³)</option>
+                  <option value="fresh">Fresh (1000 kg/m³)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="prof-altitude">Altitude (<span data-funit="depth"></span>)</label>
+                <input id="prof-altitude" type="number" inputmode="decimal" step="any" />
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="profile-error" class="alert danger hidden"></div>
+          <div class="row actions">
+            <button type="submit" class="btn primary">Save profile</button>
+            <button type="button" id="profile-revert" class="btn ghost">Discard changes</button>
+          </div>
+        </form>
+
+        <section class="panel" id="import">
+          <h2>Import from Shearwater Cloud</h2>
+          <p>Learn your real SAC, gases and cylinders from logged dives.</p>
+          <ol class="steps">
+            <li>Open <strong>Shearwater Cloud</strong> (desktop or web) and sync your computer.</li>
+            <li>Select the dives you want (more dives give a steadier average).</li>
+            <li>Choose <strong>Export</strong> → <strong>UDDF</strong> and save the file.</li>
+            <li>Upload that file here.</li>
+          </ol>
+          <p class="hint">
+            There is no "log in with Shearwater" button because Shearwater has no public API. The
+            file stays on this server; nothing is sent anywhere else.
+          </p>
+          <div class="row upload">
+            <input id="uddf-file" type="file" accept=".uddf,.xml,application/xml,text/xml" />
+            <button type="button" id="uddf-upload" class="btn primary">Import</button>
+          </div>
+          <div id="import-error" class="alert danger hidden"></div>
+          <div id="import-result"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="disclaimer">
+      <p>
+        <strong>Planning aid only.</strong> This is not a dive computer and it does not plan
+        decompression. Numbers are estimates from simple models; your real gas use and limits can be
+        worse. Dive within your training, carry redundant gas when diving solo, and always follow
+        your own instruments.
+      </p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

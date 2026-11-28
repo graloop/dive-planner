@@ -1,0 +1,11 @@
+# Only the Rust workspace is needed to build the server image.
+target
+node_modules
+apps
+packages
+data
+docs
+.git
+.github
+**/*.log
+.DS_Store

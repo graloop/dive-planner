@@ -1,0 +1,18 @@
+# Example: docker compose up -d   then open http://<server>:8080
+services:
+  dive-planner:
+    build: .
+    image: dive-planner:latest
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
+    environment:
+      DIVE_PLANNER_ADDR: '0.0.0.0:8080'
+      DIVE_PLANNER_DATA: '/data'
+      # Strongly recommended when the port is reachable from other machines:
+      # DIVE_PLANNER_PASSWORD: "change-me"
+    volumes:
+      - dive-data:/data
+
+volumes:
+  dive-data:
