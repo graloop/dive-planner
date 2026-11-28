@@ -1,0 +1,19 @@
+[package]
+name = "dive-cli"
+description = "Terminal companion to the dive planner: gas plans, MOD, best mix, cylinders and log import."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "dive"
+path = "src/main.rs"
+
+[dependencies]
+dive-core = { path = "../dive-core" }
+# clap 4.6 needs Rust 1.85; the 4.5 line keeps the workspace's rust-version (1.80).
+clap = { version = "~4.5.61", features = ["derive", "env"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
