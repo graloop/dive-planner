@@ -85,6 +85,10 @@ pub fn build_input(args: &PlanArgs, ctx: &Context) -> Result<PlanInput, CliError
         args.sac.litres_per_min(units),
     );
     input.max_ppo2 = args.ppo2;
+    input.display = match units {
+        crate::Units::Imperial => dive_core::units::DisplayUnits::IMPERIAL,
+        crate::Units::Metric => dive_core::units::DisplayUnits::METRIC,
+    };
     input.gf_high = args.gf;
     input.reserve = args.reserve.rule(units);
     if args.no_stop {

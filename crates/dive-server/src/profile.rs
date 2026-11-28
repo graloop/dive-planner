@@ -39,6 +39,23 @@ pub struct Units {
     pub volume: VolumeUnit,
 }
 
+impl Units {
+    /// Units for depths and pressures in the engine's warning messages.
+    pub fn display(&self) -> dive_core::units::DisplayUnits {
+        use dive_core::units as u;
+        u::DisplayUnits {
+            depth: match self.depth {
+                DepthUnit::M => u::DepthUnit::M,
+                DepthUnit::Ft => u::DepthUnit::Ft,
+            },
+            pressure: match self.pressure {
+                PressureUnit::Bar => u::PressureUnit::Bar,
+                PressureUnit::Psi => u::PressureUnit::Psi,
+            },
+        }
+    }
+}
+
 /// A named list of depth blocks the diver wants to keep.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SavedPlan {
@@ -134,6 +151,7 @@ impl Profile {
             reserve: self.reserve,
             stressed_sac_factor: self.stressed_sac_factor,
             problem_solving_min: self.problem_solving_min,
+            display: self.units.display(),
         }
     }
 

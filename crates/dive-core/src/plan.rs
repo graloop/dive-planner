@@ -10,6 +10,7 @@ use crate::cylinder::{pony_presets, presets, Cylinder};
 use crate::deco::{ceiling_bar, load, ndl_minutes, saturated_tissues, surfacing_gf};
 use crate::environment::Environment;
 use crate::gas::{best_nitrox_percent, GasError, GasMix};
+use crate::units::DisplayUnits;
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct Block {
@@ -93,6 +94,9 @@ pub struct PlanInput {
     /// Minutes at the deepest point to sort a problem out before ascending.
     #[serde(default = "d_problem")]
     pub problem_solving_min: f64,
+    /// Units for depths and pressures inside warning messages.
+    #[serde(default)]
+    pub display: DisplayUnits,
 }
 
 impl PlanInput {
@@ -119,6 +123,7 @@ impl PlanInput {
             reserve: ReserveRule::default(),
             stressed_sac_factor: d_stress(),
             problem_solving_min: d_problem(),
+            display: DisplayUnits::METRIC,
         }
     }
 }
@@ -326,6 +331,7 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
     let gas = &input.gas;
     let surface = env.surface_pressure_bar;
     let mut warnings = Vec::new();
+    let u = input.display;
 
     // 1. Build the profile as (kind, from, to, minutes, block index).
     let mut legs: Vec<(SegmentKind, f64, f64, f64, Option<usize>)> = Vec::new();
@@ -405,8 +411,8 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
                     Severity::Danger,
                     "over_ndl",
                     format!(
-                        "Block {} ({:.0} m for {:.0} min) goes past the no-decompression limit: only {:.0} min left on arrival at GF {:.0}. This planner does not plan decompression stops.",
-                        i + 1, from, minutes, ndl.floor(), input.gf_high * 100.0
+                        "Block {} ({} for {:.0} min) goes past the no-decompression limit: only {:.0} min left on arrival at GF {:.0}. This planner does not plan decompression stops.",
+                        i + 1, u.depth(from), minutes, ndl.floor(), input.gf_high * 100.0
                     ),
                 );
                 deco_flagged = true;
@@ -483,8 +489,16 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
         .collect();
 
     if pressure < 0.0 {
-        warn(&mut warnings, Severity::Danger, "out_of_gas",
-            format!("You run out of gas: the plan needs {:.0} bar but the cylinder starts at {:.0} bar.", used_bar, start));
+        warn(
+            &mut warnings,
+            Severity::Danger,
+            "out_of_gas",
+            format!(
+                "You run out of gas: the plan needs {} but the cylinder starts at {}.",
+                u.pressure(used_bar),
+                u.pressure(start)
+            ),
+        );
     } else if !sufficient {
         let rule = match input.reserve {
             ReserveRule::Thirds => "rule of thirds",
@@ -492,17 +506,25 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
             ReserveRule::Fixed { .. } => "reserve",
         };
         warn(&mut warnings, Severity::Danger, "reserve",
-            format!("The plan breaks the {rule}: you would surface with {:.0} bar, below the {:.0} bar reserve. Start with at least {:.0} bar, take a bigger cylinder, or shorten the dive.",
-                pressure, reserve_bar, required_start_bar));
+            format!("The plan breaks the {rule}: you would surface with {}, below the {} reserve. Start with at least {}, take a bigger cylinder, or shorten the dive.",
+                u.pressure(pressure), u.pressure(reserve_bar), u.pressure(required_start_bar)));
     }
     if start > input.cylinder.working_pressure_bar * 1.1 {
-        warn(&mut warnings, Severity::Warning, "overfill",
-            format!("Start pressure {:.0} bar is more than 10 % over the cylinder's working pressure ({:.0} bar).", start, input.cylinder.working_pressure_bar));
+        warn(
+            &mut warnings,
+            Severity::Warning,
+            "overfill",
+            format!(
+                "Start pressure {} is more than 10 % over the cylinder's working pressure ({}).",
+                u.pressure(start),
+                u.pressure(input.cylinder.working_pressure_bar)
+            ),
+        );
     }
     if required_start_bar > input.cylinder.working_pressure_bar + 1e-9 {
         warn(&mut warnings, Severity::Warning, "cylinder_too_small",
-            format!("Even full, this cylinder is too small for the plan under the reserve rule (needs {:.0} bar, rated {:.0} bar).",
-                required_start_bar, input.cylinder.working_pressure_bar));
+            format!("Even full, this cylinder is too small for the plan under the reserve rule (needs {}, rated {}).",
+                u.pressure(required_start_bar), u.pressure(input.cylinder.working_pressure_bar)));
     }
 
     // 4. Gas limits.
@@ -513,21 +535,21 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
         let ppo2 = gas.ppo2(env.depth_to_pressure(b.depth_m));
         if ppo2 > CONTINGENCY_PPO2 + 1e-9 {
             warn(&mut warnings, Severity::Danger, "ppo2_contingency",
-                format!("Block {} at {:.0} m: ppO2 {:.2} is above 1.6. Risk of oxygen toxicity seizure. {} MOD at 1.6 is {:.0} m.",
-                    i + 1, b.depth_m, ppo2, gas.name(), mod_contingency_m));
+                format!("Block {} at {}: ppO2 {:.2} is above 1.6. Risk of oxygen toxicity seizure. {} MOD at 1.6 is {}.",
+                    i + 1, u.depth(b.depth_m), ppo2, gas.name(), u.depth_precise(mod_contingency_m)));
         } else if ppo2 > input.max_ppo2 + 1e-9 {
             warn(
                 &mut warnings,
                 Severity::Warning,
                 "ppo2",
                 format!(
-                    "Block {} at {:.0} m: ppO2 {:.2} is above your {:.2} limit. {} MOD is {:.1} m.",
+                    "Block {} at {}: ppO2 {:.2} is above your {:.2} limit. {} MOD is {}.",
                     i + 1,
-                    b.depth_m,
+                    u.depth(b.depth_m),
                     ppo2,
                     input.max_ppo2,
                     gas.name(),
-                    mod_m
+                    u.depth_precise(mod_m)
                 ),
             );
         }
@@ -538,9 +560,9 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
             Severity::Danger,
             "hypoxic",
             format!(
-                "{} is hypoxic: not breathable shallower than {:.0} m (ppO2 0.16).",
+                "{} is hypoxic: not breathable shallower than {} (ppO2 0.16).",
                 gas.name(),
-                min_depth_m
+                u.depth(min_depth_m)
             ),
         );
     }
@@ -551,8 +573,9 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
             Severity::Danger,
             "narcosis",
             format!(
-                "Equivalent narcotic depth {:.0} m is beyond 40 m. Severe narcosis risk.",
-                max_end
+                "Equivalent narcotic depth {} is beyond {}. Severe narcosis risk.",
+                u.depth(max_end),
+                u.depth(40.0)
             ),
         );
     } else if max_end > 30.0 {
@@ -561,8 +584,8 @@ pub fn plan_dive(input: &PlanInput) -> Result<PlanResult, PlanError> {
             Severity::Warning,
             "narcosis",
             format!(
-                "Equivalent narcotic depth {:.0} m: expect narcosis, especially solo.",
-                max_end
+                "Equivalent narcotic depth {}: expect narcosis, especially solo.",
+                u.depth(max_end)
             ),
         );
     }
@@ -845,5 +868,21 @@ mod tests {
         assert_eq!(p.max_ppo2, 1.4);
         assert_eq!(p.reserve, ReserveRule::Thirds);
         assert!(plan_dive(&p).is_ok());
+    }
+
+    #[test]
+    fn warnings_use_display_units() {
+        let mut p = al80_plan(
+            vec![Block {
+                depth_m: 30.0,
+                minutes: 30.0,
+            }],
+            AIR,
+        );
+        p.display = DisplayUnits::IMPERIAL;
+        let r = plan_dive(&p).unwrap();
+        let text: String = r.warnings.iter().map(|w| w.message.clone()).collect();
+        assert!(text.contains("98 ft") && text.contains("psi"), "{text}");
+        assert!(!text.contains(" bar") && !text.contains(" m "), "{text}");
     }
 }
