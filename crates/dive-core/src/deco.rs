@@ -148,6 +148,34 @@ const MAX_SEARCH_MIN: f64 = 7.0 * 24.0 * 60.0;
 
 /// Minutes the diver can still stay at `depth_bar` before the ceiling (at
 /// `gf_high`) rises above the surface. `None` means unlimited.
+/// Exact NDL when neither the gas nor the tissues hold helium. Each
+/// compartment's a and b are then fixed, so the surfacing limit is a fixed
+/// tissue pressure and the Haldane equation can be solved for time directly.
+fn ndl_nitrogen_closed_form(
+    tissues: &Tissues,
+    depth_bar: f64,
+    gas: &GasMix,
+    gf: f64,
+    surface_bar: f64,
+) -> Option<f64> {
+    let inspired = (depth_bar - WATER_VAPOUR_PRESSURE_BAR) * gas.n2();
+    let mut ndl: Option<f64> = None;
+    for (load, c) in tissues.iter().zip(ZHL16C.iter()) {
+        // Highest tissue pressure whose tolerated ambient pressure is still the surface.
+        let limit = surface_bar * (gf / c.n2_b - gf + 1.0) + c.n2_a * gf;
+        if load.n2 > limit {
+            return Some(0.0);
+        }
+        if inspired <= limit {
+            continue; // this compartment never reaches its limit at this depth
+        }
+        let k = std::f64::consts::LN_2 / c.n2_half_time;
+        let t = -((limit - inspired) / (load.n2 - inspired)).ln() / k;
+        ndl = Some(ndl.map_or(t, |m: f64| m.min(t)));
+    }
+    ndl
+}
+
 pub fn ndl_minutes(
     tissues: &Tissues,
     depth_bar: f64,
@@ -161,8 +189,8 @@ pub fn ndl_minutes(
         return Some(0.0);
     }
     let nitrogen_only = gas.he == 0.0 && tissues.iter().all(|l| l.he == 0.0);
-    if nitrogen_only && !over(MAX_SEARCH_MIN) {
-        return None;
+    if nitrogen_only {
+        return ndl_nitrogen_closed_form(tissues, depth_bar, gas, gf_high, surface_bar);
     }
     let (mut low, mut high) = (0.0, 1.0);
     while !over(high) {
@@ -226,5 +254,56 @@ mod tests {
         let air = ndl_minutes(&t, p, &AIR, 0.85, s).unwrap();
         let ean32 = ndl_minutes(&t, p, &GasMix::nitrox(32.0).unwrap(), 0.85, s).unwrap();
         assert!(ean32 > air + 5.0);
+    }
+
+    #[test]
+    fn closed_form_matches_bisection() {
+        let env = Environment::default();
+        let s = env.surface_pressure_bar;
+        // Pre-load the tissues with a dive so compartments start unequal.
+        let start = load(
+            &saturated_tissues(s),
+            s,
+            env.depth_to_pressure(25.0),
+            15.0,
+            &AIR,
+        );
+        for gas in [
+            AIR,
+            GasMix::nitrox(32.0).unwrap(),
+            GasMix::nitrox(36.0).unwrap(),
+        ] {
+            for depth in [9.0, 12.0, 18.0, 24.0, 30.0, 40.0, 50.0] {
+                for gf in [0.7, 0.85, 1.0] {
+                    let p = env.depth_to_pressure(depth);
+                    let exact = ndl_nitrogen_closed_form(&start, p, &gas, gf, s);
+                    // Brute force: bisection on the ceiling, as for helium mixes.
+                    let over = |t: f64| ceiling_bar(&load(&start, p, p, t, &gas), gf) > s;
+                    let scanned = if over(0.0) {
+                        Some(0.0)
+                    } else if !over(MAX_SEARCH_MIN) {
+                        None
+                    } else {
+                        let (mut lo, mut hi) = (0.0, MAX_SEARCH_MIN);
+                        while hi - lo > 1e-6 {
+                            let mid = (lo + hi) / 2.0;
+                            if over(mid) {
+                                hi = mid
+                            } else {
+                                lo = mid
+                            }
+                        }
+                        Some(lo)
+                    };
+                    match (exact, scanned) {
+                        (None, None) => {}
+                        (Some(a), Some(b)) => {
+                            assert!((a - b).abs() < 1e-4, "{depth} m gf {gf}: {a} vs {b}")
+                        }
+                        other => panic!("{depth} m gf {gf}: {other:?}"),
+                    }
+                }
+            }
+        }
     }
 }
