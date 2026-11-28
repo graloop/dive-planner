@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<uddf xmlns="http://www.streit.cc/uddf/3.2/" version="3.2.0">
+  <generator>
+    <name>Shearwater Cloud</name>
+    <manufacturer id="shearwater"><name>Shearwater Research</name></manufacturer>
+    <version>2.11.4</version>
+    <datetime>2025-08-03T18:22:41</datetime>
+  </generator>
+  <diver>
+    <owner id="owner">
+      <personal><firstname>Sample</firstname><lastname>Diver</lastname></personal>
+      <equipment>
+        <divecomputer id="dc-perdix">
+          <name>Perdix 2</name>
+          <model>Perdix 2</model>
+          <serialnumber>4F2A91C7</serialnumber>
+        </divecomputer>
+      </equipment>
+    </owner>
+  </diver>
+  <gasdefinitions>
+    <mix id="mixair"><name>Air</name><o2>0.21</o2><n2>0.79</n2><he>0.0</he><ar>0.0</ar><h2>0.0</h2></mix>
+    <mix id="mix32"><name>EAN32</name><o2>0.32</o2><n2>0.68</n2><he>0.0</he><ar>0.0</ar><h2>0.0</h2></mix>
+  </gasdefinitions>
+  <profiledata>
+    <repetitiongroup id="rg-1">
+      <dive id="SW-1001">
+        <informationbeforedive>
+          <datetime>2025-07-12T09:14:00</datetime>
+          <surfaceintervalbeforedive><infinity/></surfaceintervalbeforedive>
+        </informationbeforedive>
+        <tankdata id="tank1">
+          <link ref="mix32"/>
+          <tankvolume>0.0111</tankvolume>
+          <tankpressurebegin>20700000</tankpressurebegin>
+          <tankpressureend>7600000</tankpressureend>
+        </tankdata>
+        <samples>
+          <waypoint><divemode type="opencircuit"/><divetime>0</divetime><depth>0.0</depth><temperature>299.15</temperature><switchmix ref="mix32"/><tankpressure ref="tank1">20700000</tankpressure><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>30</divetime><depth>6.0</depth><temperature>298.43</temperature><tankpressure ref="tank1">20566327</tankpressure><calculatedpo2>0.52</calculatedpo2></waypoint>
+          <waypoint><divetime>60</divetime><depth>12.0</depth><temperature>297.71</temperature><tankpressure ref="tank1">20432653</tankpressure><calculatedpo2>0.71</calculatedpo2></waypoint>
+          <waypoint><divetime>90</divetime><depth>18.0</depth><temperature>296.99</temperature><tankpressure ref="tank1">20298980</tankpressure><calculatedpo2>0.91</calculatedpo2></waypoint>
+          <waypoint><divetime>120</divetime><depth>18.26</depth><temperature>296.96</temperature><tankpressure ref="tank1">20165306</tankpressure><calculatedpo2>0.91</calculatedpo2></waypoint>
+          <waypoint><divetime>150</divetime><depth>18.52</depth><temperature>296.93</temperature><tankpressure ref="tank1">20031633</tankpressure><calculatedpo2>0.92</calculatedpo2></waypoint>
+          <waypoint><divetime>180</divetime><depth>18.78</depth><temperature>296.9</temperature><tankpressure ref="tank1">19897959</tankpressure><calculatedpo2>0.93</calculatedpo2></waypoint>
+          <waypoint><divetime>210</divetime><depth>19.04</depth><temperature>296.87</temperature><tankpressure ref="tank1">19764286</tankpressure><calculatedpo2>0.94</calculatedpo2></waypoint>
+          <waypoint><divetime>240</divetime><depth>19.29</depth><temperature>296.84</temperature><tankpressure ref="tank1">19630612</tankpressure><calculatedpo2>0.95</calculatedpo2></waypoint>
+          <waypoint><divetime>270</divetime><depth>19.55</depth><temperature>296.8</temperature><tankpressure ref="tank1">19496939</tankpressure><calculatedpo2>0.96</calculatedpo2></waypoint>
+          <waypoint><divetime>300</divetime><depth>19.81</depth><temperature>296.77</temperature><tankpressure ref="tank1">19363265</tankpressure><calculatedpo2>0.96</calculatedpo2></waypoint>
+          <waypoint><divetime>330</divetime><depth>20.07</depth><temperature>296.74</temperature><tankpressure ref="tank1">19229592</tankpressure><calculatedpo2>0.97</calculatedpo2></waypoint>
+          <waypoint><divetime>360</divetime><depth>20.33</depth><temperature>296.71</temperature><tankpressure ref="tank1">19095918</tankpressure><calculatedpo2>0.98</calculatedpo2></waypoint>
+          <waypoint><divetime>390</divetime><depth>20.59</depth><temperature>296.68</temperature><tankpressure ref="tank1">18962245</tankpressure><calculatedpo2>0.99</calculatedpo2></waypoint>
+          <waypoint><divetime>420</divetime><depth>20.85</depth><temperature>296.65</temperature><tankpressure ref="tank1">18828571</tankpressure><calculatedpo2>1.0</calculatedpo2></waypoint>
+          <waypoint><divetime>450</divetime><depth>21.11</depth><temperature>296.62</temperature><tankpressure ref="tank1">18694898</tankpressure><calculatedpo2>1.01</calculatedpo2></waypoint>
+          <waypoint><divetime>480</divetime><depth>21.36</depth><temperature>296.59</temperature><tankpressure ref="tank1">18561224</tankpressure><calculatedpo2>1.01</calculatedpo2></waypoint>
+          <waypoint><divetime>510</divetime><depth>21.62</depth><temperature>296.56</temperature><tankpressure ref="tank1">18427551</tankpressure><calculatedpo2>1.02</calculatedpo2></waypoint>
+          <waypoint><divetime>540</divetime><depth>21.88</depth><temperature>296.52</temperature><tankpressure ref="tank1">18293878</tankpressure><calculatedpo2>1.03</calculatedpo2></waypoint>
+          <waypoint><divetime>570</divetime><depth>22.14</depth><temperature>296.49</temperature><tankpressure ref="tank1">18160204</tankpressure><calculatedpo2>1.04</calculatedpo2></waypoint>
+          <waypoint><divetime>600</divetime><depth>22.4</depth><temperature>296.46</temperature><tankpressure ref="tank1">18026531</tankpressure><calculatedpo2>1.05</calculatedpo2></waypoint>
+          <waypoint><divetime>630</divetime><depth>22.25</depth><temperature>296.48</temperature><tankpressure ref="tank1">17892857</tankpressure><calculatedpo2>1.04</calculatedpo2></waypoint>
+          <waypoint><divetime>660</divetime><depth>22.11</depth><temperature>296.5</temperature><tankpressure ref="tank1">17759184</tankpressure><calculatedpo2>1.04</calculatedpo2></waypoint>
+          <waypoint><divetime>690</divetime><depth>21.96</depth><temperature>296.51</temperature><tankpressure ref="tank1">17625510</tankpressure><calculatedpo2>1.03</calculatedpo2></waypoint>
+          <waypoint><divetime>720</divetime><depth>21.81</depth><temperature>296.53</temperature><tankpressure ref="tank1">17491837</tankpressure><calculatedpo2>1.03</calculatedpo2></waypoint>
+          <waypoint><divetime>750</divetime><depth>21.67</depth><temperature>296.55</temperature><tankpressure ref="tank1">17358163</tankpressure><calculatedpo2>1.02</calculatedpo2></waypoint>
+          <waypoint><divetime>780</divetime><depth>21.52</depth><temperature>296.57</temperature><tankpressure ref="tank1">17224490</tankpressure><calculatedpo2>1.02</calculatedpo2></waypoint>
+          <waypoint><divetime>810</divetime><depth>21.37</depth><temperature>296.59</temperature><tankpressure ref="tank1">17090816</tankpressure><calculatedpo2>1.01</calculatedpo2></waypoint>
+          <waypoint><divetime>840</divetime><depth>21.23</depth><temperature>296.6</temperature><tankpressure ref="tank1">16957143</tankpressure><calculatedpo2>1.01</calculatedpo2></waypoint>
+          <waypoint><divetime>870</divetime><depth>21.08</depth><temperature>296.62</temperature><tankpressure ref="tank1">16823469</tankpressure><calculatedpo2>1.01</calculatedpo2></waypoint>
+          <waypoint><divetime>900</divetime><depth>20.93</depth><temperature>296.64</temperature><tankpressure ref="tank1">16689796</tankpressure><calculatedpo2>1.0</calculatedpo2></waypoint>
+          <waypoint><divetime>930</divetime><depth>20.79</depth><temperature>296.66</temperature><tankpressure ref="tank1">16556122</tankpressure><calculatedpo2>1.0</calculatedpo2></waypoint>
+          <waypoint><divetime>960</divetime><depth>20.64</depth><temperature>296.67</temperature><tankpressure ref="tank1">16422449</tankpressure><calculatedpo2>0.99</calculatedpo2></waypoint>
+          <waypoint><divetime>990</divetime><depth>20.49</depth><temperature>296.69</temperature><tankpressure ref="tank1">16288776</tankpressure><calculatedpo2>0.99</calculatedpo2></waypoint>
+          <waypoint><divetime>1020</divetime><depth>20.35</depth><temperature>296.71</temperature><tankpressure ref="tank1">16155102</tankpressure><calculatedpo2>0.98</calculatedpo2></waypoint>
+          <waypoint><divetime>1050</divetime><depth>20.2</depth><temperature>296.73</temperature><tankpressure ref="tank1">16021429</tankpressure><calculatedpo2>0.98</calculatedpo2></waypoint>
+          <waypoint><divetime>1080</divetime><depth>20.05</depth><temperature>296.74</temperature><tankpressure ref="tank1">15887755</tankpressure><calculatedpo2>0.97</calculatedpo2></waypoint>
+          <waypoint><divetime>1110</divetime><depth>19.91</depth><temperature>296.76</temperature><tankpressure ref="tank1">15754082</tankpressure><calculatedpo2>0.97</calculatedpo2></waypoint>
+          <waypoint><divetime>1140</divetime><depth>19.76</depth><temperature>296.78</temperature><tankpressure ref="tank1">15620408</tankpressure><calculatedpo2>0.96</calculatedpo2></waypoint>
+          <waypoint><divetime>1170</divetime><depth>19.61</depth><temperature>296.8</temperature><tankpressure ref="tank1">15486735</tankpressure><calculatedpo2>0.96</calculatedpo2></waypoint>
+          <waypoint><divetime>1200</divetime><depth>19.47</depth><temperature>296.81</temperature><tankpressure ref="tank1">15353061</tankpressure><calculatedpo2>0.95</calculatedpo2></waypoint>
+          <waypoint><divetime>1230</divetime><depth>19.32</depth><temperature>296.83</temperature><tankpressure ref="tank1">15219388</tankpressure><calculatedpo2>0.95</calculatedpo2></waypoint>
+          <waypoint><divetime>1260</divetime><depth>19.17</depth><temperature>296.85</temperature><tankpressure ref="tank1">15085714</tankpressure><calculatedpo2>0.94</calculatedpo2></waypoint>
+          <waypoint><divetime>1290</divetime><depth>19.03</depth><temperature>296.87</temperature><tankpressure ref="tank1">14952041</tankpressure><calculatedpo2>0.94</calculatedpo2></waypoint>
+          <waypoint><divetime>1320</divetime><depth>18.88</depth><temperature>296.88</temperature><tankpressure ref="tank1">14818367</tankpressure><calculatedpo2>0.93</calculatedpo2></waypoint>
+          <waypoint><divetime>1350</divetime><depth>18.73</depth><temperature>296.9</temperature><tankpressure ref="tank1">14684694</tankpressure><calculatedpo2>0.93</calculatedpo2></waypoint>
+          <waypoint><divetime>1380</divetime><depth>18.59</depth><temperature>296.92</temperature><tankpressure ref="tank1">14551020</tankpressure><calculatedpo2>0.93</calculatedpo2></waypoint>
+          <waypoint><divetime>1410</divetime><depth>18.44</depth><temperature>296.94</temperature><tankpressure ref="tank1">14417347</tankpressure><calculatedpo2>0.92</calculatedpo2></waypoint>
+          <waypoint><divetime>1440</divetime><depth>18.29</depth><temperature>296.96</temperature><tankpressure ref="tank1">14283673</tankpressure><calculatedpo2>0.92</calculatedpo2></waypoint>
+          <waypoint><divetime>1470</divetime><depth>18.15</depth><temperature>296.97</temperature><tankpressure ref="tank1">14150000</tankpressure><calculatedpo2>0.91</calculatedpo2></waypoint>
+          <waypoint><divetime>1500</divetime><depth>18.0</depth><temperature>296.99</temperature><tankpressure ref="tank1">14016327</tankpressure><calculatedpo2>0.91</calculatedpo2></waypoint>
+          <waypoint><divetime>1530</divetime><depth>17.8</depth><temperature>297.01</temperature><tankpressure ref="tank1">13882653</tankpressure><calculatedpo2>0.9</calculatedpo2></waypoint>
+          <waypoint><divetime>1560</divetime><depth>17.6</depth><temperature>297.04</temperature><tankpressure ref="tank1">13748980</tankpressure><calculatedpo2>0.89</calculatedpo2></waypoint>
+          <waypoint><divetime>1590</divetime><depth>17.4</depth><temperature>297.06</temperature><tankpressure ref="tank1">13615306</tankpressure><calculatedpo2>0.89</calculatedpo2></waypoint>
+          <waypoint><divetime>1620</divetime><depth>17.2</depth><temperature>297.09</temperature><tankpressure ref="tank1">13481633</tankpressure><calculatedpo2>0.88</calculatedpo2></waypoint>
+          <waypoint><divetime>1650</divetime><depth>17.0</depth><temperature>297.11</temperature><tankpressure ref="tank1">13347959</tankpressure><calculatedpo2>0.87</calculatedpo2></waypoint>
+          <waypoint><divetime>1680</divetime><depth>16.8</depth><temperature>297.13</temperature><tankpressure ref="tank1">13214286</tankpressure><calculatedpo2>0.87</calculatedpo2></waypoint>
+          <waypoint><divetime>1710</divetime><depth>16.6</depth><temperature>297.16</temperature><tankpressure ref="tank1">13080612</tankpressure><calculatedpo2>0.86</calculatedpo2></waypoint>
+          <waypoint><divetime>1740</divetime><depth>16.4</depth><temperature>297.18</temperature><tankpressure ref="tank1">12946939</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>1770</divetime><depth>16.2</depth><temperature>297.21</temperature><tankpressure ref="tank1">12813265</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>1800</divetime><depth>16.0</depth><temperature>297.23</temperature><tankpressure ref="tank1">12679592</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>1830</divetime><depth>15.8</depth><temperature>297.25</temperature><tankpressure ref="tank1">12545918</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>1860</divetime><depth>15.6</depth><temperature>297.28</temperature><tankpressure ref="tank1">12412245</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>1890</divetime><depth>15.4</depth><temperature>297.3</temperature><tankpressure ref="tank1">12278571</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>1920</divetime><depth>15.2</depth><temperature>297.33</temperature><tankpressure ref="tank1">12144898</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>1950</divetime><depth>15.0</depth><temperature>297.35</temperature><tankpressure ref="tank1">12011224</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>1980</divetime><depth>14.8</depth><temperature>297.37</temperature><tankpressure ref="tank1">11877551</tankpressure><calculatedpo2>0.8</calculatedpo2></waypoint>
+          <waypoint><divetime>2010</divetime><depth>14.6</depth><temperature>297.4</temperature><tankpressure ref="tank1">11743878</tankpressure><calculatedpo2>0.8</calculatedpo2></waypoint>
+          <waypoint><divetime>2040</divetime><depth>14.4</depth><temperature>297.42</temperature><tankpressure ref="tank1">11610204</tankpressure><calculatedpo2>0.79</calculatedpo2></waypoint>
+          <waypoint><divetime>2070</divetime><depth>14.2</depth><temperature>297.45</temperature><tankpressure ref="tank1">11476531</tankpressure><calculatedpo2>0.78</calculatedpo2></waypoint>
+          <waypoint><divetime>2100</divetime><depth>14.0</depth><temperature>297.47</temperature><tankpressure ref="tank1">11342857</tankpressure><calculatedpo2>0.78</calculatedpo2></waypoint>
+          <waypoint><divetime>2130</divetime><depth>13.8</depth><temperature>297.49</temperature><tankpressure ref="tank1">11209184</tankpressure><calculatedpo2>0.77</calculatedpo2></waypoint>
+          <waypoint><divetime>2160</divetime><depth>13.6</depth><temperature>297.52</temperature><tankpressure ref="tank1">11075510</tankpressure><calculatedpo2>0.76</calculatedpo2></waypoint>
+          <waypoint><divetime>2190</divetime><depth>13.4</depth><temperature>297.54</temperature><tankpressure ref="tank1">10941837</tankpressure><calculatedpo2>0.76</calculatedpo2></waypoint>
+          <waypoint><divetime>2220</divetime><depth>13.2</depth><temperature>297.57</temperature><tankpressure ref="tank1">10808163</tankpressure><calculatedpo2>0.75</calculatedpo2></waypoint>
+          <waypoint><divetime>2250</divetime><depth>13.0</depth><temperature>297.59</temperature><tankpressure ref="tank1">10674490</tankpressure><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>2280</divetime><depth>12.8</depth><temperature>297.61</temperature><tankpressure ref="tank1">10540816</tankpressure><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>2310</divetime><depth>12.6</depth><temperature>297.64</temperature><tankpressure ref="tank1">10407143</tankpressure><calculatedpo2>0.73</calculatedpo2></waypoint>
+          <waypoint><divetime>2340</divetime><depth>12.4</depth><temperature>297.66</temperature><tankpressure ref="tank1">10273469</tankpressure><calculatedpo2>0.73</calculatedpo2></waypoint>
+          <waypoint><divetime>2370</divetime><depth>12.2</depth><temperature>297.69</temperature><tankpressure ref="tank1">10139796</tankpressure><calculatedpo2>0.72</calculatedpo2></waypoint>
+          <waypoint><divetime>2400</divetime><depth>12.0</depth><temperature>297.71</temperature><tankpressure ref="tank1">10006122</tankpressure><calculatedpo2>0.71</calculatedpo2></waypoint>
+          <waypoint><divetime>2430</divetime><depth>11.3</depth><temperature>297.79</temperature><tankpressure ref="tank1">9872449</tankpressure><calculatedpo2>0.69</calculatedpo2></waypoint>
+          <waypoint><divetime>2460</divetime><depth>10.6</depth><temperature>297.88</temperature><tankpressure ref="tank1">9738776</tankpressure><calculatedpo2>0.67</calculatedpo2></waypoint>
+          <waypoint><divetime>2490</divetime><depth>9.9</depth><temperature>297.96</temperature><tankpressure ref="tank1">9605102</tankpressure><calculatedpo2>0.64</calculatedpo2></waypoint>
+          <waypoint><divetime>2520</divetime><depth>9.2</depth><temperature>298.05</temperature><tankpressure ref="tank1">9471429</tankpressure><calculatedpo2>0.62</calculatedpo2></waypoint>
+          <waypoint><divetime>2550</divetime><depth>8.5</depth><temperature>298.13</temperature><tankpressure ref="tank1">9337755</tankpressure><calculatedpo2>0.6</calculatedpo2></waypoint>
+          <waypoint><divetime>2580</divetime><depth>7.8</depth><temperature>298.21</temperature><tankpressure ref="tank1">9204082</tankpressure><calculatedpo2>0.58</calculatedpo2></waypoint>
+          <waypoint><divetime>2610</divetime><depth>7.1</depth><temperature>298.3</temperature><tankpressure ref="tank1">9070408</tankpressure><calculatedpo2>0.55</calculatedpo2></waypoint>
+          <waypoint><divetime>2640</divetime><depth>6.4</depth><temperature>298.38</temperature><tankpressure ref="tank1">8936735</tankpressure><calculatedpo2>0.53</calculatedpo2></waypoint>
+          <waypoint><divetime>2670</divetime><depth>5.7</depth><temperature>298.47</temperature><tankpressure ref="tank1">8803061</tankpressure><calculatedpo2>0.51</calculatedpo2></waypoint>
+          <waypoint><divetime>2700</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">8669388</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2730</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">8535714</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2760</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">8402041</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2790</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">8268367</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2820</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">8134694</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2850</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">8001020</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2880</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">7867347</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2910</divetime><depth>2.5</depth><temperature>298.85</temperature><tankpressure ref="tank1">7733673</tankpressure><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>2940</divetime><depth>0.0</depth><temperature>299.15</temperature><tankpressure ref="tank1">7600000</tankpressure><calculatedpo2>0.32</calculatedpo2></waypoint>
+        </samples>
+        <informationafterdive>
+          <greatestdepth>22.4</greatestdepth>
+          <averagedepth>15.78</averagedepth>
+          <diveduration>2940</diveduration>
+          <lowesttemperature>296.46</lowesttemperature>
+        </informationafterdive>
+      </dive>
+      <dive id="SW-1002">
+        <informationbeforedive>
+          <datetime>2025-07-12T13:02:00</datetime>
+          <surfaceintervalbeforedive><infinity/></surfaceintervalbeforedive>
+        </informationbeforedive>
+        <tankdata id="tank1">
+          <link ref="mix32"/>
+          <tankvolume>0.0111</tankvolume>
+        </tankdata>
+        <samples>
+          <waypoint><divemode type="opencircuit"/><divetime>0</divetime><depth>0.0</depth><temperature>299.15</temperature><switchmix ref="mix32"/><tankpressure ref="tank1">0</tankpressure><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>30</divetime><depth>5.62</depth><temperature>298.48</temperature><tankpressure ref="tank1">19500000</tankpressure><calculatedpo2>0.51</calculatedpo2></waypoint>
+          <waypoint><divetime>60</divetime><depth>11.25</depth><temperature>297.8</temperature><tankpressure ref="tank1">19389247</tankpressure><calculatedpo2>0.69</calculatedpo2></waypoint>
+          <waypoint><divetime>90</divetime><depth>15.02</depth><temperature>297.35</temperature><tankpressure ref="tank1">19278495</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>120</divetime><depth>15.07</depth><temperature>297.34</temperature><tankpressure ref="tank1">19167742</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>150</divetime><depth>15.13</depth><temperature>297.33</temperature><tankpressure ref="tank1">19056989</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>180</divetime><depth>15.18</depth><temperature>297.33</temperature><tankpressure ref="tank1">18946237</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>210</divetime><depth>15.24</depth><temperature>297.32</temperature><tankpressure ref="tank1">18835484</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>240</divetime><depth>15.29</depth><temperature>297.32</temperature><tankpressure ref="tank1">18724731</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>270</divetime><depth>15.35</depth><temperature>297.31</temperature><tankpressure ref="tank1">18613978</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>300</divetime><depth>15.4</depth><temperature>297.3</temperature><tankpressure ref="tank1">18503226</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>330</divetime><depth>15.46</depth><temperature>297.29</temperature><tankpressure ref="tank1">18392473</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>360</divetime><depth>15.51</depth><temperature>297.29</temperature><tankpressure ref="tank1">18281720</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>390</divetime><depth>15.57</depth><temperature>297.28</temperature><tankpressure ref="tank1">18170968</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>420</divetime><depth>15.62</depth><temperature>297.28</temperature><tankpressure ref="tank1">18060215</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>450</divetime><depth>15.68</depth><temperature>297.27</temperature><tankpressure ref="tank1">17949462</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>480</divetime><depth>15.73</depth><temperature>297.26</temperature><tankpressure ref="tank1">17838710</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>510</divetime><depth>15.79</depth><temperature>297.26</temperature><tankpressure ref="tank1">17727957</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>540</divetime><depth>15.84</depth><temperature>297.25</temperature><tankpressure ref="tank1">17617204</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>570</divetime><depth>15.9</depth><temperature>297.24</temperature><tankpressure ref="tank1">17506452</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>600</divetime><depth>15.95</depth><temperature>297.24</temperature><tankpressure ref="tank1">17395699</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>630</divetime><depth>16.01</depth><temperature>297.23</temperature><tankpressure ref="tank1">17284946</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>660</divetime><depth>16.06</depth><temperature>297.22</temperature><tankpressure ref="tank1">17174194</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>690</divetime><depth>16.12</depth><temperature>297.22</temperature><tankpressure ref="tank1">17063441</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>720</divetime><depth>16.17</depth><temperature>297.21</temperature><tankpressure ref="tank1">16952688</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>750</divetime><depth>16.23</depth><temperature>297.2</temperature><tankpressure ref="tank1">16841935</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>780</divetime><depth>16.28</depth><temperature>297.2</temperature><tankpressure ref="tank1">16731183</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>810</divetime><depth>16.34</depth><temperature>297.19</temperature><tankpressure ref="tank1">16620430</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>840</divetime><depth>16.39</depth><temperature>297.18</temperature><tankpressure ref="tank1">16509677</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>870</divetime><depth>16.45</depth><temperature>297.18</temperature><tankpressure ref="tank1">16398925</tankpressure><calculatedpo2>0.86</calculatedpo2></waypoint>
+          <waypoint><divetime>900</divetime><depth>16.5</depth><temperature>297.17</temperature><tankpressure ref="tank1">16288172</tankpressure><calculatedpo2>0.86</calculatedpo2></waypoint>
+          <waypoint><divetime>930</divetime><depth>16.42</depth><temperature>297.18</temperature><tankpressure ref="tank1">16177419</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>960</divetime><depth>16.33</depth><temperature>297.19</temperature><tankpressure ref="tank1">16066667</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>990</divetime><depth>16.25</depth><temperature>297.2</temperature><tankpressure ref="tank1">15955914</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>1020</divetime><depth>16.17</depth><temperature>297.21</temperature><tankpressure ref="tank1">15845161</tankpressure><calculatedpo2>0.85</calculatedpo2></waypoint>
+          <waypoint><divetime>1050</divetime><depth>16.08</depth><temperature>297.22</temperature><tankpressure ref="tank1">15734409</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>1080</divetime><depth>16.0</depth><temperature>297.23</temperature><tankpressure ref="tank1">15623656</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>1110</divetime><depth>15.92</depth><temperature>297.24</temperature><tankpressure ref="tank1">15512903</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>1140</divetime><depth>15.83</depth><temperature>297.25</temperature><tankpressure ref="tank1">15402151</tankpressure><calculatedpo2>0.84</calculatedpo2></waypoint>
+          <waypoint><divetime>1170</divetime><depth>15.75</depth><temperature>297.26</temperature><tankpressure ref="tank1">15291398</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>1200</divetime><depth>15.67</depth><temperature>297.27</temperature><tankpressure ref="tank1">15180645</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>1230</divetime><depth>15.58</depth><temperature>297.28</temperature><tankpressure ref="tank1">15069892</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>1260</divetime><depth>15.5</depth><temperature>297.29</temperature><tankpressure ref="tank1">14959140</tankpressure><calculatedpo2>0.83</calculatedpo2></waypoint>
+          <waypoint><divetime>1290</divetime><depth>15.42</depth><temperature>297.3</temperature><tankpressure ref="tank1">14848387</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>1320</divetime><depth>15.33</depth><temperature>297.31</temperature><tankpressure ref="tank1">14737634</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>1350</divetime><depth>15.25</depth><temperature>297.32</temperature><tankpressure ref="tank1">14626882</tankpressure><calculatedpo2>0.82</calculatedpo2></waypoint>
+          <waypoint><divetime>1380</divetime><depth>15.17</depth><temperature>297.33</temperature><tankpressure ref="tank1">14516129</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>1410</divetime><depth>15.08</depth><temperature>297.34</temperature><tankpressure ref="tank1">14405376</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>1440</divetime><depth>15.0</depth><temperature>297.35</temperature><tankpressure ref="tank1">14294624</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>1470</divetime><depth>14.92</depth><temperature>297.36</temperature><tankpressure ref="tank1">14183871</tankpressure><calculatedpo2>0.81</calculatedpo2></waypoint>
+          <waypoint><divetime>1500</divetime><depth>14.83</depth><temperature>297.37</temperature><tankpressure ref="tank1">14073118</tankpressure><calculatedpo2>0.8</calculatedpo2></waypoint>
+          <waypoint><divetime>1530</divetime><depth>14.75</depth><temperature>297.38</temperature><tankpressure ref="tank1">13962366</tankpressure><calculatedpo2>0.8</calculatedpo2></waypoint>
+          <waypoint><divetime>1560</divetime><depth>14.67</depth><temperature>297.39</temperature><tankpressure ref="tank1">13851613</tankpressure><calculatedpo2>0.8</calculatedpo2></waypoint>
+          <waypoint><divetime>1590</divetime><depth>14.58</depth><temperature>297.4</temperature><tankpressure ref="tank1">13740860</tankpressure><calculatedpo2>0.8</calculatedpo2></waypoint>
+          <waypoint><divetime>1620</divetime><depth>14.5</depth><temperature>297.41</temperature><tankpressure ref="tank1">13630108</tankpressure><calculatedpo2>0.79</calculatedpo2></waypoint>
+          <waypoint><divetime>1650</divetime><depth>14.42</depth><temperature>297.42</temperature><tankpressure ref="tank1">13519355</tankpressure><calculatedpo2>0.79</calculatedpo2></waypoint>
+          <waypoint><divetime>1680</divetime><depth>14.33</depth><temperature>297.43</temperature><tankpressure ref="tank1">13408602</tankpressure><calculatedpo2>0.79</calculatedpo2></waypoint>
+          <waypoint><divetime>1710</divetime><depth>14.25</depth><temperature>297.44</temperature><tankpressure ref="tank1">13297849</tankpressure><calculatedpo2>0.78</calculatedpo2></waypoint>
+          <waypoint><divetime>1740</divetime><depth>14.17</depth><temperature>297.45</temperature><tankpressure ref="tank1">13187097</tankpressure><calculatedpo2>0.78</calculatedpo2></waypoint>
+          <waypoint><divetime>1770</divetime><depth>14.08</depth><temperature>297.46</temperature><tankpressure ref="tank1">13076344</tankpressure><calculatedpo2>0.78</calculatedpo2></waypoint>
+          <waypoint><divetime>1800</divetime><depth>14.0</depth><temperature>297.47</temperature><tankpressure ref="tank1">12965591</tankpressure><calculatedpo2>0.78</calculatedpo2></waypoint>
+          <waypoint><divetime>1830</divetime><depth>13.75</depth><temperature>297.5</temperature><tankpressure ref="tank1">12854839</tankpressure><calculatedpo2>0.77</calculatedpo2></waypoint>
+          <waypoint><divetime>1860</divetime><depth>13.5</depth><temperature>297.53</temperature><tankpressure ref="tank1">12744086</tankpressure><calculatedpo2>0.76</calculatedpo2></waypoint>
+          <waypoint><divetime>1890</divetime><depth>13.25</depth><temperature>297.56</temperature><tankpressure ref="tank1">12633333</tankpressure><calculatedpo2>0.75</calculatedpo2></waypoint>
+          <waypoint><divetime>1920</divetime><depth>13.0</depth><temperature>297.59</temperature><tankpressure ref="tank1">12522581</tankpressure><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1950</divetime><depth>12.75</depth><temperature>297.62</temperature><tankpressure ref="tank1">12411828</tankpressure><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1980</divetime><depth>12.5</depth><temperature>297.65</temperature><tankpressure ref="tank1">12301075</tankpressure><calculatedpo2>0.73</calculatedpo2></waypoint>
+          <waypoint><divetime>2010</divetime><depth>12.25</depth><temperature>297.68</temperature><tankpressure ref="tank1">12190323</tankpressure><calculatedpo2>0.72</calculatedpo2></waypoint>
+          <waypoint><divetime>2040</divetime><depth>12.0</depth><temperature>297.71</temperature><tankpressure ref="tank1">12079570</tankpressure><calculatedpo2>0.71</calculatedpo2></waypoint>
+          <waypoint><divetime>2070</divetime><depth>11.75</depth><temperature>297.74</temperature><tankpressure ref="tank1">11968817</tankpressure><calculatedpo2>0.7</calculatedpo2></waypoint>
+          <waypoint><divetime>2100</divetime><depth>11.5</depth><temperature>297.77</temperature><tankpressure ref="tank1">11858065</tankpressure><calculatedpo2>0.7</calculatedpo2></waypoint>
+          <waypoint><divetime>2130</divetime><depth>11.25</depth><temperature>297.8</temperature><tankpressure ref="tank1">11747312</tankpressure><calculatedpo2>0.69</calculatedpo2></waypoint>
+          <waypoint><divetime>2160</divetime><depth>11.0</depth><temperature>297.83</temperature><tankpressure ref="tank1">11636559</tankpressure><calculatedpo2>0.68</calculatedpo2></waypoint>
+          <waypoint><divetime>2190</divetime><depth>10.75</depth><temperature>297.86</temperature><tankpressure ref="tank1">11525806</tankpressure><calculatedpo2>0.67</calculatedpo2></waypoint>
+          <waypoint><divetime>2220</divetime><depth>10.5</depth><temperature>297.89</temperature><tankpressure ref="tank1">11415054</tankpressure><calculatedpo2>0.66</calculatedpo2></waypoint>
+          <waypoint><divetime>2250</divetime><depth>10.25</depth><temperature>297.92</temperature><tankpressure ref="tank1">11304301</tankpressure><calculatedpo2>0.66</calculatedpo2></waypoint>
+          <waypoint><divetime>2280</divetime><depth>10.0</depth><temperature>297.95</temperature><tankpressure ref="tank1">11193548</tankpressure><calculatedpo2>0.65</calculatedpo2></waypoint>
+          <waypoint><divetime>2310</divetime><depth>9.75</depth><temperature>297.98</temperature><tankpressure ref="tank1">11082796</tankpressure><calculatedpo2>0.64</calculatedpo2></waypoint>
+          <waypoint><divetime>2340</divetime><depth>9.5</depth><temperature>298.01</temperature><tankpressure ref="tank1">10972043</tankpressure><calculatedpo2>0.63</calculatedpo2></waypoint>
+          <waypoint><divetime>2370</divetime><depth>9.25</depth><temperature>298.04</temperature><tankpressure ref="tank1">10861290</tankpressure><calculatedpo2>0.62</calculatedpo2></waypoint>
+          <waypoint><divetime>2400</divetime><depth>9.0</depth><temperature>298.07</temperature><tankpressure ref="tank1">10750538</tankpressure><calculatedpo2>0.62</calculatedpo2></waypoint>
+          <waypoint><divetime>2430</divetime><depth>8.33</depth><temperature>298.15</temperature><tankpressure ref="tank1">10639785</tankpressure><calculatedpo2>0.59</calculatedpo2></waypoint>
+          <waypoint><divetime>2460</divetime><depth>7.67</depth><temperature>298.23</temperature><tankpressure ref="tank1">10529032</tankpressure><calculatedpo2>0.57</calculatedpo2></waypoint>
+          <waypoint><divetime>2490</divetime><depth>7.0</depth><temperature>298.31</temperature><tankpressure ref="tank1">10418280</tankpressure><calculatedpo2>0.55</calculatedpo2></waypoint>
+          <waypoint><divetime>2520</divetime><depth>6.33</depth><temperature>298.39</temperature><tankpressure ref="tank1">10307527</tankpressure><calculatedpo2>0.53</calculatedpo2></waypoint>
+          <waypoint><divetime>2550</divetime><depth>5.67</depth><temperature>298.47</temperature><tankpressure ref="tank1">10196774</tankpressure><calculatedpo2>0.51</calculatedpo2></waypoint>
+          <waypoint><divetime>2580</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">10086022</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2610</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">9975269</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2640</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">9864516</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2670</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">9753763</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2700</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">9643011</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2730</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">9532258</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2760</divetime><depth>5.0</depth><temperature>298.55</temperature><tankpressure ref="tank1">9421505</tankpressure><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>2790</divetime><depth>2.5</depth><temperature>298.85</temperature><tankpressure ref="tank1">9310753</tankpressure><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>2820</divetime><depth>0.0</depth><temperature>299.15</temperature><tankpressure ref="tank1">9200000</tankpressure><calculatedpo2>0.32</calculatedpo2></waypoint>
+        </samples>
+        <informationafterdive>
+          <greatestdepth>16.5</greatestdepth>
+          <averagedepth>12.92</averagedepth>
+          <diveduration>2820</diveduration>
+          <lowesttemperature>297.17</lowesttemperature>
+        </informationafterdive>
+      </dive>
+      <dive id="SW-1003">
+        <informationbeforedive>
+          <datetime>2025-07-13T08:40:00</datetime>
+          <surfaceintervalbeforedive><infinity/></surfaceintervalbeforedive>
+        </informationbeforedive>
+        <tankdata id="tank2">
+          <link ref="mixair"/>
+          <tankpressurebegin>21000000</tankpressurebegin>
+          <tankpressureend>9000000</tankpressureend>
+        </tankdata>
+        <samples>
+          <waypoint><divemode type="opencircuit"/><divetime>0</divetime><depth>0.0</depth><temperature>299.15</temperature><switchmix ref="mixair"/><calculatedpo2>0.21</calculatedpo2></waypoint>
+          <waypoint><divetime>30</divetime><depth>6.25</depth><temperature>298.4</temperature><calculatedpo2>0.35</calculatedpo2></waypoint>
+          <waypoint><divetime>60</divetime><depth>12.5</depth><temperature>297.65</temperature><calculatedpo2>0.48</calculatedpo2></waypoint>
+          <waypoint><divetime>90</divetime><depth>18.75</depth><temperature>296.9</temperature><calculatedpo2>0.61</calculatedpo2></waypoint>
+          <waypoint><divetime>120</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>150</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>180</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>210</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>240</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>270</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>300</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>330</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>360</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>390</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>420</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>450</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>480</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>510</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>540</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>570</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>600</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>630</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>660</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>690</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>720</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>750</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>780</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>810</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>840</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>870</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>900</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>930</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>960</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>990</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1020</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1050</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1080</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1110</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1140</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1170</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1200</divetime><depth>25.0</depth><temperature>296.15</temperature><calculatedpo2>0.74</calculatedpo2></waypoint>
+          <waypoint><divetime>1230</divetime><depth>24.25</depth><temperature>296.24</temperature><calculatedpo2>0.73</calculatedpo2></waypoint>
+          <waypoint><divetime>1260</divetime><depth>23.5</depth><temperature>296.33</temperature><calculatedpo2>0.71</calculatedpo2></waypoint>
+          <waypoint><divetime>1290</divetime><depth>22.75</depth><temperature>296.42</temperature><calculatedpo2>0.7</calculatedpo2></waypoint>
+          <waypoint><divetime>1320</divetime><depth>22.0</depth><temperature>296.51</temperature><calculatedpo2>0.68</calculatedpo2></waypoint>
+          <waypoint><divetime>1350</divetime><depth>21.25</depth><temperature>296.6</temperature><calculatedpo2>0.66</calculatedpo2></waypoint>
+          <waypoint><divetime>1380</divetime><depth>20.5</depth><temperature>296.69</temperature><calculatedpo2>0.65</calculatedpo2></waypoint>
+          <waypoint><divetime>1410</divetime><depth>19.75</depth><temperature>296.78</temperature><calculatedpo2>0.63</calculatedpo2></waypoint>
+          <waypoint><divetime>1440</divetime><depth>19.0</depth><temperature>296.87</temperature><calculatedpo2>0.62</calculatedpo2></waypoint>
+          <waypoint><divetime>1470</divetime><depth>18.25</depth><temperature>296.96</temperature><calculatedpo2>0.6</calculatedpo2></waypoint>
+          <waypoint><divetime>1500</divetime><depth>17.5</depth><temperature>297.05</temperature><calculatedpo2>0.58</calculatedpo2></waypoint>
+          <waypoint><divetime>1530</divetime><depth>16.75</depth><temperature>297.14</temperature><calculatedpo2>0.57</calculatedpo2></waypoint>
+          <waypoint><divetime>1560</divetime><depth>16.0</depth><temperature>297.23</temperature><calculatedpo2>0.55</calculatedpo2></waypoint>
+          <waypoint><divetime>1590</divetime><depth>15.25</depth><temperature>297.32</temperature><calculatedpo2>0.54</calculatedpo2></waypoint>
+          <waypoint><divetime>1620</divetime><depth>14.5</depth><temperature>297.41</temperature><calculatedpo2>0.52</calculatedpo2></waypoint>
+          <waypoint><divetime>1650</divetime><depth>13.75</depth><temperature>297.5</temperature><calculatedpo2>0.5</calculatedpo2></waypoint>
+          <waypoint><divetime>1680</divetime><depth>13.0</depth><temperature>297.59</temperature><calculatedpo2>0.49</calculatedpo2></waypoint>
+          <waypoint><divetime>1710</divetime><depth>12.25</depth><temperature>297.68</temperature><calculatedpo2>0.47</calculatedpo2></waypoint>
+          <waypoint><divetime>1740</divetime><depth>11.5</depth><temperature>297.77</temperature><calculatedpo2>0.46</calculatedpo2></waypoint>
+          <waypoint><divetime>1770</divetime><depth>10.75</depth><temperature>297.86</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1800</divetime><depth>10.0</depth><temperature>297.95</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>1830</divetime><depth>9.17</depth><temperature>298.05</temperature><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>1860</divetime><depth>8.33</depth><temperature>298.15</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>1890</divetime><depth>7.5</depth><temperature>298.25</temperature><calculatedpo2>0.37</calculatedpo2></waypoint>
+          <waypoint><divetime>1920</divetime><depth>6.67</depth><temperature>298.35</temperature><calculatedpo2>0.35</calculatedpo2></waypoint>
+          <waypoint><divetime>1950</divetime><depth>5.83</depth><temperature>298.45</temperature><calculatedpo2>0.34</calculatedpo2></waypoint>
+          <waypoint><divetime>1980</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>2010</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>2040</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>2070</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>2100</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>2130</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>2160</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>2190</divetime><depth>2.5</depth><temperature>298.85</temperature><calculatedpo2>0.27</calculatedpo2></waypoint>
+          <waypoint><divetime>2220</divetime><depth>0.0</depth><temperature>299.15</temperature><calculatedpo2>0.21</calculatedpo2></waypoint>
+        </samples>
+        <informationafterdive>
+          <greatestdepth>25.0</greatestdepth>
+          <averagedepth>18.65</averagedepth>
+          <diveduration>2220</diveduration>
+          <lowesttemperature>296.15</lowesttemperature>
+        </informationafterdive>
+      </dive>
+      <dive id="SW-1004">
+        <informationbeforedive>
+          <datetime>2025-07-13T11:30:00</datetime>
+          <surfaceintervalbeforedive><infinity/></surfaceintervalbeforedive>
+        </informationbeforedive>
+        <tankdata id="tank1">
+          <link ref="mix32"/>
+          <tankvolume>0.0111</tankvolume>
+          <tankpressurebegin>19000000</tankpressurebegin>
+          <tankpressureend>18800000</tankpressureend>
+        </tankdata>
+        <samples>
+          <waypoint><divemode type="opencircuit"/><divetime>0</divetime><depth>0.0</depth><temperature>299.15</temperature><switchmix ref="mix32"/><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>10</divetime><depth>0.5</depth><temperature>299.09</temperature><calculatedpo2>0.34</calculatedpo2></waypoint>
+          <waypoint><divetime>20</divetime><depth>1.0</depth><temperature>299.03</temperature><calculatedpo2>0.36</calculatedpo2></waypoint>
+          <waypoint><divetime>30</divetime><depth>1.5</depth><temperature>298.97</temperature><calculatedpo2>0.37</calculatedpo2></waypoint>
+          <waypoint><divetime>40</divetime><depth>2.0</depth><temperature>298.91</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>50</divetime><depth>2.5</depth><temperature>298.85</temperature><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>60</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>70</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>80</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>90</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>100</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>110</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>120</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>130</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>140</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>150</divetime><depth>3.0</depth><temperature>298.79</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>160</divetime><depth>2.0</depth><temperature>298.91</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>170</divetime><depth>1.0</depth><temperature>299.03</temperature><calculatedpo2>0.36</calculatedpo2></waypoint>
+          <waypoint><divetime>180</divetime><depth>0.0</depth><temperature>299.15</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+        </samples>
+        <informationafterdive>
+          <greatestdepth>3.0</greatestdepth>
+          <averagedepth>2.25</averagedepth>
+          <diveduration>180</diveduration>
+          <lowesttemperature>298.79</lowesttemperature>
+        </informationafterdive>
+      </dive>
+      <dive id="SW-1005">
+        <informationbeforedive>
+          <datetime>2025-08-02T10:05:00</datetime>
+          <surfaceintervalbeforedive><infinity/></surfaceintervalbeforedive>
+        </informationbeforedive>
+        <tankdata id="tank3">
+          <link ref="mixair"/>
+          <tankvolume>0.012</tankvolume>
+          <tankpressurebegin>23000000</tankpressurebegin>
+          <tankpressureend>11000000</tankpressureend>
+        </tankdata>
+        <samples>
+          <waypoint><divemode type="opencircuit"/><divetime>0</divetime><depth>0.0</depth><temperature>299.15</temperature><switchmix ref="mixair"/><calculatedpo2>0.21</calculatedpo2></waypoint>
+          <waypoint><divetime>30</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>60</divetime><depth>10.0</depth><temperature>297.95</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>90</divetime><depth>10.03</depth><temperature>297.95</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>120</divetime><depth>10.05</depth><temperature>297.94</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>150</divetime><depth>10.08</depth><temperature>297.94</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>180</divetime><depth>10.1</depth><temperature>297.94</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>210</divetime><depth>10.13</depth><temperature>297.93</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>240</divetime><depth>10.16</depth><temperature>297.93</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>270</divetime><depth>10.18</depth><temperature>297.93</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>300</divetime><depth>10.21</depth><temperature>297.92</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>330</divetime><depth>10.23</depth><temperature>297.92</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>360</divetime><depth>10.26</depth><temperature>297.92</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>390</divetime><depth>10.28</depth><temperature>297.92</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>420</divetime><depth>10.31</depth><temperature>297.91</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>450</divetime><depth>10.34</depth><temperature>297.91</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>480</divetime><depth>10.36</depth><temperature>297.91</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>510</divetime><depth>10.39</depth><temperature>297.9</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>540</divetime><depth>10.41</depth><temperature>297.9</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>570</divetime><depth>10.44</depth><temperature>297.9</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>600</divetime><depth>10.47</depth><temperature>297.89</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>630</divetime><depth>10.49</depth><temperature>297.89</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>660</divetime><depth>10.52</depth><temperature>297.89</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>690</divetime><depth>10.54</depth><temperature>297.89</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>720</divetime><depth>10.57</depth><temperature>297.88</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>750</divetime><depth>10.59</depth><temperature>297.88</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>780</divetime><depth>10.62</depth><temperature>297.88</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>810</divetime><depth>10.65</depth><temperature>297.87</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>840</divetime><depth>10.67</depth><temperature>297.87</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>870</divetime><depth>10.7</depth><temperature>297.87</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>900</divetime><depth>10.72</depth><temperature>297.86</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>930</divetime><depth>10.75</depth><temperature>297.86</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>960</divetime><depth>10.78</depth><temperature>297.86</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>990</divetime><depth>10.8</depth><temperature>297.85</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1020</divetime><depth>10.83</depth><temperature>297.85</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1050</divetime><depth>10.85</depth><temperature>297.85</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1080</divetime><depth>10.88</depth><temperature>297.84</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1110</divetime><depth>10.91</depth><temperature>297.84</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1140</divetime><depth>10.93</depth><temperature>297.84</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1170</divetime><depth>10.96</depth><temperature>297.83</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1200</divetime><depth>10.98</depth><temperature>297.83</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1230</divetime><depth>11.01</depth><temperature>297.83</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1260</divetime><depth>11.03</depth><temperature>297.83</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1290</divetime><depth>11.06</depth><temperature>297.82</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1320</divetime><depth>11.09</depth><temperature>297.82</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1350</divetime><depth>11.11</depth><temperature>297.82</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1380</divetime><depth>11.14</depth><temperature>297.81</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1410</divetime><depth>11.16</depth><temperature>297.81</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1440</divetime><depth>11.19</depth><temperature>297.81</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1470</divetime><depth>11.22</depth><temperature>297.8</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1500</divetime><depth>11.24</depth><temperature>297.8</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1530</divetime><depth>11.27</depth><temperature>297.8</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1560</divetime><depth>11.29</depth><temperature>297.8</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1590</divetime><depth>11.32</depth><temperature>297.79</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1620</divetime><depth>11.34</depth><temperature>297.79</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1650</divetime><depth>11.37</depth><temperature>297.79</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1680</divetime><depth>11.4</depth><temperature>297.78</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1710</divetime><depth>11.42</depth><temperature>297.78</temperature><calculatedpo2>0.46</calculatedpo2></waypoint>
+          <waypoint><divetime>1740</divetime><depth>11.45</depth><temperature>297.78</temperature><calculatedpo2>0.46</calculatedpo2></waypoint>
+          <waypoint><divetime>1770</divetime><depth>11.47</depth><temperature>297.77</temperature><calculatedpo2>0.46</calculatedpo2></waypoint>
+          <waypoint><divetime>1800</divetime><depth>11.5</depth><temperature>297.77</temperature><calculatedpo2>0.46</calculatedpo2></waypoint>
+          <waypoint><divetime>1830</divetime><depth>11.38</depth><temperature>297.78</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1860</divetime><depth>11.27</depth><temperature>297.8</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1890</divetime><depth>11.15</depth><temperature>297.81</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1920</divetime><depth>11.03</depth><temperature>297.83</temperature><calculatedpo2>0.45</calculatedpo2></waypoint>
+          <waypoint><divetime>1950</divetime><depth>10.92</depth><temperature>297.84</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>1980</divetime><depth>10.8</depth><temperature>297.85</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>2010</divetime><depth>10.68</depth><temperature>297.87</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>2040</divetime><depth>10.57</depth><temperature>297.88</temperature><calculatedpo2>0.44</calculatedpo2></waypoint>
+          <waypoint><divetime>2070</divetime><depth>10.45</depth><temperature>297.9</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>2100</divetime><depth>10.33</depth><temperature>297.91</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>2130</divetime><depth>10.22</depth><temperature>297.92</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>2160</divetime><depth>10.1</depth><temperature>297.94</temperature><calculatedpo2>0.43</calculatedpo2></waypoint>
+          <waypoint><divetime>2190</divetime><depth>9.98</depth><temperature>297.95</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>2220</divetime><depth>9.87</depth><temperature>297.97</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>2250</divetime><depth>9.75</depth><temperature>297.98</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>2280</divetime><depth>9.63</depth><temperature>297.99</temperature><calculatedpo2>0.42</calculatedpo2></waypoint>
+          <waypoint><divetime>2310</divetime><depth>9.52</depth><temperature>298.01</temperature><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>2340</divetime><depth>9.4</depth><temperature>298.02</temperature><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>2370</divetime><depth>9.28</depth><temperature>298.04</temperature><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>2400</divetime><depth>9.17</depth><temperature>298.05</temperature><calculatedpo2>0.41</calculatedpo2></waypoint>
+          <waypoint><divetime>2430</divetime><depth>9.05</depth><temperature>298.06</temperature><calculatedpo2>0.4</calculatedpo2></waypoint>
+          <waypoint><divetime>2460</divetime><depth>8.93</depth><temperature>298.08</temperature><calculatedpo2>0.4</calculatedpo2></waypoint>
+          <waypoint><divetime>2490</divetime><depth>8.82</depth><temperature>298.09</temperature><calculatedpo2>0.4</calculatedpo2></waypoint>
+          <waypoint><divetime>2520</divetime><depth>8.7</depth><temperature>298.11</temperature><calculatedpo2>0.4</calculatedpo2></waypoint>
+          <waypoint><divetime>2550</divetime><depth>8.58</depth><temperature>298.12</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>2580</divetime><depth>8.47</depth><temperature>298.13</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>2610</divetime><depth>8.35</depth><temperature>298.15</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>2640</divetime><depth>8.23</depth><temperature>298.16</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>2670</divetime><depth>8.12</depth><temperature>298.18</temperature><calculatedpo2>0.39</calculatedpo2></waypoint>
+          <waypoint><divetime>2700</divetime><depth>8.0</depth><temperature>298.19</temperature><calculatedpo2>0.38</calculatedpo2></waypoint>
+          <waypoint><divetime>2730</divetime><depth>7.7</depth><temperature>298.23</temperature><calculatedpo2>0.38</calculatedpo2></waypoint>
+          <waypoint><divetime>2760</divetime><depth>7.4</depth><temperature>298.26</temperature><calculatedpo2>0.37</calculatedpo2></waypoint>
+          <waypoint><divetime>2790</divetime><depth>7.1</depth><temperature>298.3</temperature><calculatedpo2>0.36</calculatedpo2></waypoint>
+          <waypoint><divetime>2820</divetime><depth>6.8</depth><temperature>298.33</temperature><calculatedpo2>0.36</calculatedpo2></waypoint>
+          <waypoint><divetime>2850</divetime><depth>6.5</depth><temperature>298.37</temperature><calculatedpo2>0.35</calculatedpo2></waypoint>
+          <waypoint><divetime>2880</divetime><depth>6.2</depth><temperature>298.41</temperature><calculatedpo2>0.34</calculatedpo2></waypoint>
+          <waypoint><divetime>2910</divetime><depth>5.9</depth><temperature>298.44</temperature><calculatedpo2>0.34</calculatedpo2></waypoint>
+          <waypoint><divetime>2940</divetime><depth>5.6</depth><temperature>298.48</temperature><calculatedpo2>0.33</calculatedpo2></waypoint>
+          <waypoint><divetime>2970</divetime><depth>5.3</depth><temperature>298.51</temperature><calculatedpo2>0.33</calculatedpo2></waypoint>
+          <waypoint><divetime>3000</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>3030</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>3060</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>3090</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>3120</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>3150</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>3180</divetime><depth>5.0</depth><temperature>298.55</temperature><calculatedpo2>0.32</calculatedpo2></waypoint>
+          <waypoint><divetime>3210</divetime><depth>2.5</depth><temperature>298.85</temperature><calculatedpo2>0.27</calculatedpo2></waypoint>
+          <waypoint><divetime>3240</divetime><depth>0.0</depth><temperature>299.15</temperature><calculatedpo2>0.21</calculatedpo2></waypoint>
+        </samples>
+        <informationafterdive>
+          <greatestdepth>11.5</greatestdepth>
+          <averagedepth>9.5</averagedepth>
+          <diveduration>3240</diveduration>
+          <lowesttemperature>297.77</lowesttemperature>
+        </informationafterdive>
+      </dive>
+    </repetitiongroup>
+  </profiledata>
+</uddf>

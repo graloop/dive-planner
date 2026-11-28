@@ -6,6 +6,8 @@ use thiserror::Error;
 
 use crate::gas::GasMix;
 
+mod uddf;
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ImportedCylinder {
     /// Internal (water) volume, litres.
@@ -57,8 +59,10 @@ pub enum ImportError {
 }
 
 /// Parses a UDDF document (Shearwater Cloud: Export → UDDF).
-pub fn parse_uddf(_xml: &str) -> Result<ImportReport, ImportError> {
-    Err(ImportError::NotUddf(
-        "UDDF import is not implemented yet".into(),
-    ))
+///
+/// Fails only when the text is not XML, the root element is not `<uddf>`, or
+/// there are no dives. Anything else that is missing or odd (no tank size, no
+/// pressures, a sidemount dive, ...) keeps the dive and adds a note.
+pub fn parse_uddf(xml: &str) -> Result<ImportReport, ImportError> {
+    uddf::parse(xml)
 }
