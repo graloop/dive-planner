@@ -6,14 +6,14 @@
 
 ## Configuration
 
-Everything is set with environment variables. There are no command-line flags.
+Everything is set with environment variables. The only command-line argument is `healthcheck` (see [Health checks](#health-checks)).
 
-| Variable                | Default        | Meaning                                                                              |
-| ----------------------- | -------------- | ------------------------------------------------------------------------------------ |
-| `DIVE_PLANNER_ADDR`     | `0.0.0.0:8080` | Address and port to listen on. Use `127.0.0.1:8080` behind a reverse proxy.          |
-| `DIVE_PLANNER_DATA`     | `./data`       | Data directory, created if missing. Holds `profile.json` and `last_import.json`.     |
-| `DIVE_PLANNER_PASSWORD` | (none)         | If set, every page and API call needs HTTP Basic auth: any user name, this password. |
-| `RUST_LOG`              | `info`         | Log level (`warn`, `info`, `debug`; `tower_http=debug` logs every request).          |
+| Variable                | Default        | Meaning                                                                                                   |
+| ----------------------- | -------------- | --------------------------------------------------------------------------------------------------------- |
+| `DIVE_PLANNER_ADDR`     | `0.0.0.0:8080` | Address and port to listen on. Use `127.0.0.1:8080` behind a reverse proxy.                               |
+| `DIVE_PLANNER_DATA`     | `./data`       | Data directory, created if missing. Holds `profile.json` and `last_import.json`.                          |
+| `DIVE_PLANNER_PASSWORD` | (none)         | If set, every page and API call except `/api/health` needs HTTP Basic auth: any user name, this password. |
+| `RUST_LOG`              | `info`         | Log level (`warn`, `info`, `debug`; `tower_http=debug` logs every request).                               |
 
 The server logs a warning if it listens on a non-loopback address without a password. Anyone who can reach the port can then read and change your profile, so set a password unless the network is yours alone.
 
@@ -45,7 +45,11 @@ Or with Compose, using the example `docker-compose.yml` in the repository root (
 docker compose up -d
 ```
 
-The image runs as an unprivileged user (uid 10001) and keeps its data in the `/data` volume.
+The image is based on `gcr.io/distroless/cc-debian13`: no shell or package manager, just the two binaries (`dive-planner` and `dive`) and the C runtime. It runs as an unprivileged user (uid 10001) and keeps its data in the `/data` volume. It has a built-in `HEALTHCHECK`, so `docker ps` shows `healthy` once the server answers.
+
+The build needs BuildKit (the default builder since Docker 23; Podman and Buildah work too). The cargo registry and `target/` are cache mounts, so rebuilding after a code change only recompiles the planner's own crates. Release binaries are built with thin LTO, one codegen unit and stripped symbols (see `[profile.release]` in `Cargo.toml`).
+
+Because there is no shell in the image, use `docker exec -it dive-planner dive ...` to run the command-line tool, and a separate container (as in [Backups](#backups)) to look at the data volume.
 
 ## systemd
 
@@ -61,6 +65,24 @@ journalctl -u dive-planner -f
 ```
 
 The unit uses `DynamicUser=yes` and `StateDirectory=dive-planner`, so data lives in `/var/lib/dive-planner` (with dynamic users systemd actually stores it in `/var/lib/private/dive-planner` and links it). It is sandboxed (`ProtectSystem=strict`, no capabilities, restricted system calls). To listen on a port below 1024 directly, add `AmbientCapabilities=CAP_NET_BIND_SERVICE` and `CapabilityBoundingSet=CAP_NET_BIND_SERVICE`; a reverse proxy is usually the better option.
+
+## Health checks
+
+`GET /api/health` answers `{"status":"ok","version":...}` and never needs the password, so uptime monitors and container health checks work with protection on. Every other route still requires it.
+
+`dive-planner healthcheck` asks the server configured by `DIVE_PLANNER_ADDR` for `/api/health` (on loopback when the address is `0.0.0.0` or `::`) and exits 0 if it answers 200, 1 otherwise. It needs no curl or shell, which is how the Docker image and `docker-compose.yml` check health:
+
+```sh
+DIVE_PLANNER_ADDR=0.0.0.0:8080 dive-planner healthcheck && echo up
+```
+
+## Limits and caching
+
+- Request bodies are limited to 1 MB, except UDDF uploads (`POST /api/import/uddf`, 50 MB).
+- Requests time out after 30 seconds (408), uploads after 5 minutes.
+- JSON and the web UI are compressed (gzip) when the browser asks for it.
+- UI files carry an `ETag` and `Cache-Control: no-cache`: browsers check for changes on every load and get an empty `304 Not Modified` until you upgrade the server.
+- Saves are serialized and flushed to disk (`fsync`) before they replace the old file.
 
 ## Reverse proxy and TLS
 
@@ -95,7 +117,7 @@ You can also leave the password unset and let the proxy handle authentication. F
 
 ## Backups
 
-All state is in the data directory: `profile.json` (units, SAC, gas, cylinder, limits, saved plans) and `last_import.json` (the most recent log import). Both are plain JSON written atomically, so copying them at any time is safe.
+All state is in the data directory: `profile.json` (units, SAC, gas, cylinder, limits, saved plans) and `last_import.json` (the most recent log import). Both are plain JSON written atomically (written to a temporary file, flushed to disk, then renamed), so copying them at any time is safe.
 
 ```sh
 # source build
@@ -133,7 +155,7 @@ curl -u any:change-me -H 'Content-Type: application/json' \
 
 | Method and path          | Purpose                                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
-| `GET /api/health`        | `{"status":"ok","version":...}`                                                               |
+| `GET /api/health`        | `{"status":"ok","version":...}`; never needs the password                                     |
 | `GET /api/profile`       | Saved profile                                                                                 |
 | `PUT /api/profile`       | Replace the profile (missing fields take defaults); 400 with `{"error":...}` if invalid       |
 | `GET /api/cylinders`     | Cylinder and pony presets with water volume, working pressure and rated capacity              |

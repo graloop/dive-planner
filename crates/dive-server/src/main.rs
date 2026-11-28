@@ -1,8 +1,40 @@
 use dive_server::{router, AppState, Config};
 use tracing_subscriber::EnvFilter;
 
+const USAGE: &str = "\
+Usage: dive-planner              run the server (configured with DIVE_PLANNER_* variables)
+       dive-planner healthcheck  exit 0 if the server on DIVE_PLANNER_ADDR answers /api/health";
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args
+        .iter()
+        .map(String::as_str)
+        .collect::<Vec<_>>()
+        .as_slice()
+    {
+        [] => serve(),
+        ["healthcheck"] => {
+            let addr = Config::from_env().addr;
+            match dive_server::healthcheck::check(&addr) {
+                Ok(()) => println!("ok"),
+                Err(e) => {
+                    eprintln!("unhealthy: {e}");
+                    std::process::exit(1);
+                }
+            }
+        }
+        ["-h" | "--help" | "help"] => println!("{USAGE}"),
+        ["-V" | "--version"] => println!("dive-planner {}", env!("CARGO_PKG_VERSION")),
+        _ => {
+            eprintln!("{USAGE}");
+            std::process::exit(2);
+        }
+    }
+}
+
 #[tokio::main]
-async fn main() {
+async fn serve() {
     tracing_subscriber::fmt()
         .with_env_filter(
             EnvFilter::try_from_default_env()

@@ -13,6 +13,13 @@ services:
       # DIVE_PLANNER_PASSWORD: "change-me"
     volumes:
       - dive-data:/data
+    # Same as the image's HEALTHCHECK; /api/health needs no password.
+    healthcheck:
+      test: ['CMD', '/usr/local/bin/dive-planner', 'healthcheck']
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
 
 volumes:
   dive-data:

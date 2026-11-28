@@ -2,6 +2,7 @@
 
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use dive_core::import::ImportReport;
@@ -39,6 +40,9 @@ impl LastImport {
 #[derive(Debug, Clone)]
 pub struct Store {
     dir: PathBuf,
+    /// Held for the whole of each write, so concurrent saves (two PUTs, two
+    /// imports) never share a temp file or interleave their renames.
+    write_lock: Arc<tokio::sync::Mutex<()>>,
 }
 
 impl Store {
@@ -46,7 +50,10 @@ impl Store {
     pub fn open(dir: impl Into<PathBuf>) -> io::Result<Self> {
         let dir = dir.into();
         std::fs::create_dir_all(&dir)?;
-        Ok(Self { dir })
+        Ok(Self {
+            dir,
+            write_lock: Arc::default(),
+        })
     }
 
     pub fn dir(&self) -> &Path {
@@ -71,14 +78,20 @@ impl Store {
         let json = serde_json::to_vec_pretty(value).map_err(io::Error::other)?;
         let target = self.path(name);
         let tmp = self.path(&format!(".{name}.tmp"));
+        let _guard = self.write_lock.lock().await;
         {
             use tokio::io::AsyncWriteExt;
             let mut f = tokio::fs::File::create(&tmp).await?;
             f.write_all(&json).await?;
             f.write_all(b"\n").await?;
+            // Data on disk before the rename makes it visible.
             f.sync_all().await?;
         }
-        tokio::fs::rename(&tmp, &target).await
+        tokio::fs::rename(&tmp, &target).await?;
+        // Persist the rename itself (the directory entry).
+        #[cfg(unix)]
+        tokio::fs::File::open(&self.dir).await?.sync_all().await?;
+        Ok(())
     }
 
     /// Loads the profile, falling back to defaults when there is none. A file

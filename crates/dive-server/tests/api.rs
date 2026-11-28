@@ -334,7 +334,7 @@ async fn password_is_required_when_set() {
     let dir = tempfile::tempdir().unwrap();
     let app = app_with(&dir, Some("s3cret"));
 
-    for uri in ["/", "/api/health", "/api/profile", "/nope"] {
+    for uri in ["/", "/app.js", "/api/profile", "/api/cylinders", "/nope"] {
         let res = app
             .clone()
             .oneshot(Request::get(uri).body(Body::empty()).unwrap())
@@ -349,6 +349,8 @@ async fn password_is_required_when_set() {
             .unwrap()
             .starts_with("Basic"));
     }
+    let (s, _) = send_json(&app, Method::PUT, "/api/profile", json!({})).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
 
     let auth = |pw: &str| {
         format!(
@@ -356,17 +358,183 @@ async fn password_is_required_when_set() {
             base64::engine::general_purpose::STANDARD.encode(format!("anyone:{pw}"))
         )
     };
-    let req = Request::get("/api/health")
+    let req = Request::get("/api/profile")
         .header(header::AUTHORIZATION, auth("wrong"))
         .body(Body::empty())
         .unwrap();
     assert_eq!(send(&app, req).await.0, StatusCode::UNAUTHORIZED);
 
-    let req = Request::get("/api/health")
+    let req = Request::get("/api/profile")
         .header(header::AUTHORIZATION, auth("s3cret"))
         .body(Body::empty())
         .unwrap();
     assert_eq!(send(&app, req).await.0, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn health_needs_no_password() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = app_with(&dir, Some("s3cret"));
+    let (s, v) = get_json(&app, "/api/health").await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(v["status"], "ok");
+    // A wrong password does not get in the way either.
+    let req = Request::get("/api/health")
+        .header(header::AUTHORIZATION, "Basic Zm9vOmJhcg==")
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(send(&app, req).await.0, StatusCode::OK);
+    // Only the exact path is open.
+    let (s, _) = get_json(&app, "/api/health/x").await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn ui_assets_have_etags_and_revalidate() {
+    let (_d, app) = app();
+    for uri in ["/", "/app.js", "/style.css", "/favicon.svg"] {
+        let res = app
+            .clone()
+            .oneshot(Request::get(uri).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK, "{uri}");
+        let h = res.headers();
+        assert_eq!(h[header::CACHE_CONTROL], "no-cache", "{uri}");
+        assert_eq!(h[header::X_CONTENT_TYPE_OPTIONS], "nosniff", "{uri}");
+        let etag = h[header::ETAG].clone();
+        assert!(
+            etag.to_str().unwrap().starts_with("W/\""),
+            "{uri}: weak ETag (shared by gzip and identity encodings)"
+        );
+
+        let res = app
+            .clone()
+            .oneshot(
+                Request::get(uri)
+                    .header(header::IF_NONE_MATCH, etag.clone())
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::NOT_MODIFIED, "{uri}");
+        assert_eq!(res.headers()[header::ETAG], etag);
+        assert_eq!(res.headers()[header::CACHE_CONTROL], "no-cache");
+        let body = res.into_body().collect().await.unwrap().to_bytes();
+        assert!(body.is_empty());
+
+        let req = Request::get(uri)
+            .header(header::IF_NONE_MATCH, "\"stale\"")
+            .body(Body::empty())
+            .unwrap();
+        assert_eq!(send(&app, req).await.0, StatusCode::OK, "{uri}");
+    }
+    let res = app
+        .clone()
+        .oneshot(Request::get("/").body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert!(res.headers()[header::CONTENT_SECURITY_POLICY]
+        .to_str()
+        .unwrap()
+        .contains("default-src 'self'"));
+}
+
+#[tokio::test]
+async fn responses_are_compressed() {
+    let (_d, app) = app();
+    for (uri, enc) in [
+        ("/app.js", "gzip"),
+        ("/", "gzip"),
+        ("/api/cylinders", "gzip"),
+    ] {
+        let res = app
+            .clone()
+            .oneshot(
+                Request::get(uri)
+                    .header(header::ACCEPT_ENCODING, enc)
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK, "{uri}");
+        assert_eq!(res.headers()[header::CONTENT_ENCODING], enc, "{uri}");
+    }
+    // No Accept-Encoding, no compression.
+    let res = app
+        .clone()
+        .oneshot(Request::get("/app.js").body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert!(res.headers().get(header::CONTENT_ENCODING).is_none());
+}
+
+#[tokio::test]
+async fn body_limits() {
+    let (_d, app) = app();
+    // 2 MB of JSON is too much for the profile...
+    let big = format!("{{\"pad\":\"{}\"}}", "x".repeat(2 * 1024 * 1024));
+    let req = Request::put("/api/profile")
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(big.clone()))
+        .unwrap();
+    assert_eq!(send(&app, req).await.0, StatusCode::PAYLOAD_TOO_LARGE);
+    // ...but the import route accepts it (and rejects it as not UDDF).
+    let req = Request::post("/api/import/uddf")
+        .header(header::CONTENT_TYPE, "application/xml")
+        .body(Body::from(big))
+        .unwrap();
+    let (s, _) = send(&app, req).await;
+    assert_ne!(s, StatusCode::PAYLOAD_TOO_LARGE);
+}
+
+#[tokio::test]
+async fn concurrent_profile_puts_do_not_corrupt() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = app_with(&dir, None);
+    let (_, base) = get_json(&app, "/api/profile").await;
+    let mut tasks = Vec::new();
+    for i in 0..16 {
+        let app = app.clone();
+        let mut p = base.clone();
+        p["sac_l_min"] = json!(10.0 + f64::from(i));
+        tasks.push(tokio::spawn(async move {
+            send_json(&app, Method::PUT, "/api/profile", p).await.0
+        }));
+    }
+    for t in tasks {
+        assert_eq!(t.await.unwrap(), StatusCode::OK);
+    }
+    let on_disk: Value =
+        serde_json::from_slice(&std::fs::read(dir.path().join(PROFILE_FILE)).unwrap()).unwrap();
+    let (_, served) = get_json(&app, "/api/profile").await;
+    assert_eq!(on_disk, served);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn healthcheck_against_a_live_server() {
+    let dir = tempfile::tempdir().unwrap();
+    let state = AppState::new(dir.path(), Some("s3cret".into())).unwrap();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    let server = tokio::spawn(async move { axum::serve(listener, router(state)).await });
+
+    let configured = format!("0.0.0.0:{}", addr.port());
+    let ok = tokio::task::spawn_blocking(move || dive_server::healthcheck::check(&configured))
+        .await
+        .unwrap();
+    assert_eq!(ok, Ok(()));
+    server.abort();
+    let _ = server.await;
+
+    // Nothing listening any more.
+    let configured = format!("127.0.0.1:{}", addr.port());
+    let err = tokio::task::spawn_blocking(move || dive_server::healthcheck::check(&configured))
+        .await
+        .unwrap();
+    assert!(err.is_err());
 }
 
 #[tokio::test]
