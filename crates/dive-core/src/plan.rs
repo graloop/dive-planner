@@ -286,19 +286,20 @@ fn validate(input: &PlanInput) -> Result<(), PlanError> {
         ));
     }
     if let Some(s) = input.safety_stop {
-        if !(s.depth_m >= 0.0 && s.minutes >= 0.0) {
+        if !(s.depth_m.is_finite() && s.minutes.is_finite() && s.depth_m >= 0.0 && s.minutes >= 0.0)
+        {
             return Err(PlanError::Invalid(
                 "safety stop depth and time must not be negative".into(),
             ));
         }
     }
-    if input.problem_solving_min < 0.0 {
+    if !input.problem_solving_min.is_finite() || input.problem_solving_min < 0.0 {
         return Err(PlanError::Invalid(
             "problem-solving time must not be negative".into(),
         ));
     }
     if let ReserveRule::Fixed { reserve_bar } = input.reserve {
-        if !(reserve_bar >= 0.0) {
+        if !reserve_bar.is_finite() || reserve_bar < 0.0 {
             return Err(PlanError::Invalid("reserve must not be negative".into()));
         }
     }
