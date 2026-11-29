@@ -1,0 +1,14 @@
+{
+  "name": "@dive-planner/units",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unit conversions and display preferences for the dive planner. Pure functions, no dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

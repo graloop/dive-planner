@@ -1,0 +1,18 @@
+{
+  "name": "@dive-planner/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Decompression and gas-planning engine: B\u00fchlmann ZH-L16C with gradient factors. SI units, no UI code.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./validation": "./validation/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@dive-planner/units": "0.1.0"
+  }
+}

@@ -1,0 +1,744 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden values > have not changed (review any diff before accepting it) 1`] = `
+[
+  {
+    "case": "usn-rev7 10 ft",
+    "ours": {
+      "gf0.7": "unlimited",
+      "gf0.85": "unlimited",
+      "gf1": "unlimited",
+    },
+    "published": "unlimited",
+  },
+  {
+    "case": "usn-rev7 15 ft",
+    "ours": {
+      "gf0.7": "unlimited",
+      "gf0.85": "unlimited",
+      "gf1": "unlimited",
+    },
+    "published": "unlimited",
+  },
+  {
+    "case": "usn-rev7 20 ft",
+    "ours": {
+      "gf0.7": "2203.2",
+      "gf0.85": "unlimited",
+      "gf1": "unlimited",
+    },
+    "published": "unlimited",
+  },
+  {
+    "case": "usn-rev7 25 ft",
+    "ours": {
+      "gf0.7": "560.3",
+      "gf0.85": "1013.2",
+      "gf1": "1560.3",
+    },
+    "published": "1102",
+  },
+  {
+    "case": "usn-rev7 30 ft",
+    "ours": {
+      "gf0.7": "204.4",
+      "gf0.85": "380.3",
+      "gf1": "647.9",
+    },
+    "published": "371",
+  },
+  {
+    "case": "usn-rev7 35 ft",
+    "ours": {
+      "gf0.7": "115.3",
+      "gf0.85": "179.3",
+      "gf1": "282.7",
+    },
+    "published": "232",
+  },
+  {
+    "case": "usn-rev7 40 ft",
+    "ours": {
+      "gf0.7": "80.5",
+      "gf0.85": "114.1",
+      "gf1": "164.7",
+    },
+    "published": "163",
+  },
+  {
+    "case": "usn-rev7 45 ft",
+    "ours": {
+      "gf0.7": "60.0",
+      "gf0.85": "82.9",
+      "gf1": "113.2",
+    },
+    "published": "125",
+  },
+  {
+    "case": "usn-rev7 50 ft",
+    "ours": {
+      "gf0.7": "44.8",
+      "gf0.85": "65.1",
+      "gf1": "84.8",
+    },
+    "published": "92",
+  },
+  {
+    "case": "usn-rev7 55 ft",
+    "ours": {
+      "gf0.7": "34.5",
+      "gf0.85": "51.7",
+      "gf1": "69.2",
+    },
+    "published": "74",
+  },
+  {
+    "case": "usn-rev7 60 ft",
+    "ours": {
+      "gf0.7": "27.6",
+      "gf0.85": "41.1",
+      "gf1": "56.5",
+    },
+    "published": "63",
+  },
+  {
+    "case": "usn-rev7 70 ft",
+    "ours": {
+      "gf0.7": "18.3",
+      "gf0.85": "27.6",
+      "gf1": "38.8",
+    },
+    "published": "48",
+  },
+  {
+    "case": "usn-rev7 80 ft",
+    "ours": {
+      "gf0.7": "13.9",
+      "gf0.85": "19.5",
+      "gf1": "27.6",
+    },
+    "published": "39",
+  },
+  {
+    "case": "usn-rev7 90 ft",
+    "ours": {
+      "gf0.7": "10.6",
+      "gf0.85": "15.2",
+      "gf1": "20.6",
+    },
+    "published": "33",
+  },
+  {
+    "case": "usn-rev7 100 ft",
+    "ours": {
+      "gf0.7": "8.8",
+      "gf0.85": "12.1",
+      "gf1": "16.2",
+    },
+    "published": "25",
+  },
+  {
+    "case": "usn-rev7 110 ft",
+    "ours": {
+      "gf0.7": "7.6",
+      "gf0.85": "10.0",
+      "gf1": "13.7",
+    },
+    "published": "20",
+  },
+  {
+    "case": "usn-rev7 120 ft",
+    "ours": {
+      "gf0.7": "6.8",
+      "gf0.85": "8.7",
+      "gf1": "11.2",
+    },
+    "published": "15",
+  },
+  {
+    "case": "usn-rev7 130 ft",
+    "ours": {
+      "gf0.7": "6.2",
+      "gf0.85": "7.7",
+      "gf1": "9.7",
+    },
+    "published": "12",
+  },
+  {
+    "case": "usn-rev7 140 ft",
+    "ours": {
+      "gf0.7": "5.7",
+      "gf0.85": "7.0",
+      "gf1": "8.6",
+    },
+    "published": "10",
+  },
+  {
+    "case": "usn-rev7 150 ft",
+    "ours": {
+      "gf0.7": "5.3",
+      "gf0.85": "6.5",
+      "gf1": "7.8",
+    },
+    "published": "8",
+  },
+  {
+    "case": "usn-rev7 160 ft",
+    "ours": {
+      "gf0.7": "5.0",
+      "gf0.85": "6.1",
+      "gf1": "7.2",
+    },
+    "published": "7",
+  },
+  {
+    "case": "usn-rev7 170 ft",
+    "ours": {
+      "gf0.7": "4.8",
+      "gf0.85": "5.7",
+      "gf1": "6.8",
+    },
+    "published": "6",
+  },
+  {
+    "case": "usn-rev7 180 ft",
+    "ours": {
+      "gf0.7": "4.6",
+      "gf0.85": "5.4",
+      "gf1": "6.4",
+    },
+    "published": "6",
+  },
+  {
+    "case": "usn-rev7 190 ft",
+    "ours": {
+      "gf0.7": "4.5",
+      "gf0.85": "5.2",
+      "gf1": "6.1",
+    },
+    "published": "5",
+  },
+  {
+    "case": "usn-1973-cfr 35 ft",
+    "ours": {
+      "gf0.7": "115.3",
+      "gf0.85": "179.4",
+      "gf1": "282.8",
+    },
+    "published": "310",
+  },
+  {
+    "case": "usn-1973-cfr 40 ft",
+    "ours": {
+      "gf0.7": "80.6",
+      "gf0.85": "114.1",
+      "gf1": "164.8",
+    },
+    "published": "200",
+  },
+  {
+    "case": "usn-1973-cfr 50 ft",
+    "ours": {
+      "gf0.7": "44.9",
+      "gf0.85": "65.2",
+      "gf1": "84.9",
+    },
+    "published": "100",
+  },
+  {
+    "case": "usn-1973-cfr 60 ft",
+    "ours": {
+      "gf0.7": "27.7",
+      "gf0.85": "41.2",
+      "gf1": "56.6",
+    },
+    "published": "60",
+  },
+  {
+    "case": "usn-1973-cfr 70 ft",
+    "ours": {
+      "gf0.7": "18.4",
+      "gf0.85": "27.7",
+      "gf1": "38.9",
+    },
+    "published": "50",
+  },
+  {
+    "case": "usn-1973-cfr 80 ft",
+    "ours": {
+      "gf0.7": "14.0",
+      "gf0.85": "19.7",
+      "gf1": "27.7",
+    },
+    "published": "40",
+  },
+  {
+    "case": "usn-1973-cfr 90 ft",
+    "ours": {
+      "gf0.7": "10.7",
+      "gf0.85": "15.3",
+      "gf1": "20.7",
+    },
+    "published": "30",
+  },
+  {
+    "case": "usn-1973-cfr 100 ft",
+    "ours": {
+      "gf0.7": "8.9",
+      "gf0.85": "12.3",
+      "gf1": "16.4",
+    },
+    "published": "25",
+  },
+  {
+    "case": "usn-1973-cfr 110 ft",
+    "ours": {
+      "gf0.7": "7.8",
+      "gf0.85": "10.2",
+      "gf1": "13.8",
+    },
+    "published": "20",
+  },
+  {
+    "case": "usn-1973-cfr 120 ft",
+    "ours": {
+      "gf0.7": "7.0",
+      "gf0.85": "8.9",
+      "gf1": "11.5",
+    },
+    "published": "15",
+  },
+  {
+    "case": "usn-1973-cfr 130 ft",
+    "ours": {
+      "gf0.7": "6.4",
+      "gf0.85": "7.9",
+      "gf1": "9.9",
+    },
+    "published": "10",
+  },
+  {
+    "case": "huggins-1992 100 ft (US Navy (1965))",
+    "ours": {
+      "gf0.7": "8.9",
+      "gf0.85": "12.3",
+      "gf1": "16.4",
+    },
+    "published": "25",
+  },
+  {
+    "case": "huggins-1992 100 ft (NAUI)",
+    "ours": {
+      "gf0.7": "8.9",
+      "gf0.85": "12.3",
+      "gf1": "16.4",
+    },
+    "published": "22",
+  },
+  {
+    "case": "huggins-1992 100 ft (PADI, BSAC, Jeppesen, Huggins)",
+    "ours": {
+      "gf0.7": "8.9",
+      "gf0.85": "12.3",
+      "gf1": "16.4",
+    },
+    "published": "20",
+  },
+  {
+    "case": "huggins-1992 100 ft (German tables)",
+    "ours": {
+      "gf0.7": "8.9",
+      "gf0.85": "12.3",
+      "gf1": "16.4",
+    },
+    "published": "18",
+  },
+  {
+    "case": "huggins-1992 100 ft (DCIEM)",
+    "ours": {
+      "gf0.7": "8.9",
+      "gf0.85": "12.3",
+      "gf1": "16.4",
+    },
+    "published": "17",
+  },
+  {
+    "case": "huggins-1992 100 ft (Maximum likelihood, 1 % risk)",
+    "ours": {
+      "gf0.7": "8.9",
+      "gf0.85": "12.3",
+      "gf1": "16.4",
+    },
+    "published": "8",
+  },
+  {
+    "case": "padi-rdp 50 ft",
+    "ours": {
+      "gf0.7": "44.9",
+      "gf0.85": "65.2",
+      "gf1": "84.9",
+    },
+    "published": "80",
+  },
+  {
+    "case": "padi-rdp 60 ft",
+    "ours": {
+      "gf0.7": "27.7",
+      "gf0.85": "41.2",
+      "gf1": "56.6",
+    },
+    "published": "55",
+  },
+  {
+    "case": "dugong-zhl16c 10 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "147.3",
+      "gf0.85": "240.1",
+      "gf1": "403.7",
+    },
+    "published": "403",
+  },
+  {
+    "case": "dugong-zhl16c 12 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "83.5",
+      "gf0.85": "120.5",
+      "gf1": "174.3",
+    },
+    "published": "173",
+  },
+  {
+    "case": "dugong-zhl16c 15 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "46.8",
+      "gf0.85": "67.9",
+      "gf1": "88.2",
+    },
+    "published": "87",
+  },
+  {
+    "case": "dugong-zhl16c 18 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "28.7",
+      "gf0.85": "42.8",
+      "gf1": "58.6",
+    },
+    "published": "57",
+  },
+  {
+    "case": "dugong-zhl16c 21 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "19.1",
+      "gf0.85": "28.7",
+      "gf1": "40.3",
+    },
+    "published": "40",
+  },
+  {
+    "case": "dugong-zhl16c 24 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "14.5",
+      "gf0.85": "20.4",
+      "gf1": "28.7",
+    },
+    "published": "28",
+  },
+  {
+    "case": "dugong-zhl16c 27 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "11.0",
+      "gf0.85": "15.7",
+      "gf1": "21.6",
+    },
+    "published": "21",
+  },
+  {
+    "case": "dugong-zhl16c 30 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "9.1",
+      "gf0.85": "12.7",
+      "gf1": "16.9",
+    },
+    "published": "16",
+  },
+  {
+    "case": "dugong-zhl16c 33 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "7.9",
+      "gf0.85": "10.4",
+      "gf1": "14.1",
+    },
+    "published": "13",
+  },
+  {
+    "case": "dugong-zhl16c 36 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "7.0",
+      "gf0.85": "9.0",
+      "gf1": "11.7",
+    },
+    "published": "10",
+  },
+  {
+    "case": "dugong-zhl16c 39 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "6.4",
+      "gf0.85": "8.0",
+      "gf1": "10.1",
+    },
+    "published": "9",
+  },
+  {
+    "case": "dugong-zhl16c 42 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "5.9",
+      "gf0.85": "7.3",
+      "gf1": "9.0",
+    },
+    "published": "8",
+  },
+  {
+    "case": "dugong-zhl16c 100 m (Salt water, GF 100/100)",
+    "ours": {
+      "gf0.7": "4.2",
+      "gf0.85": "4.6",
+      "gf1": "5.0",
+    },
+    "published": "5",
+  },
+  {
+    "case": "dugong-zhl16c 10 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "161.5",
+      "gf0.85": "269.1",
+      "gf1": "473.9",
+    },
+    "published": "473",
+  },
+  {
+    "case": "dugong-zhl16c 12 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "89.6",
+      "gf0.85": "135.3",
+      "gf1": "196.4",
+    },
+    "published": "195",
+  },
+  {
+    "case": "dugong-zhl16c 15 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "50.8",
+      "gf0.85": "72.8",
+      "gf1": "95.0",
+    },
+    "published": "94",
+  },
+  {
+    "case": "dugong-zhl16c 18 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "30.8",
+      "gf0.85": "46.1",
+      "gf1": "62.9",
+    },
+    "published": "61",
+  },
+  {
+    "case": "dugong-zhl16c 21 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "20.5",
+      "gf0.85": "30.8",
+      "gf1": "43.2",
+    },
+    "published": "43",
+  },
+  {
+    "case": "dugong-zhl16c 24 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "15.3",
+      "gf0.85": "22.1",
+      "gf1": "30.8",
+    },
+    "published": "30",
+  },
+  {
+    "case": "dugong-zhl16c 27 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "11.7",
+      "gf0.85": "16.7",
+      "gf1": "23.5",
+    },
+    "published": "23",
+  },
+  {
+    "case": "dugong-zhl16c 30 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "9.6",
+      "gf0.85": "13.7",
+      "gf1": "18.0",
+    },
+    "published": "17",
+  },
+  {
+    "case": "dugong-zhl16c 33 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "8.2",
+      "gf0.85": "11.1",
+      "gf1": "14.9",
+    },
+    "published": "14",
+  },
+  {
+    "case": "dugong-zhl16c 36 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "7.3",
+      "gf0.85": "9.5",
+      "gf1": "12.5",
+    },
+    "published": "11",
+  },
+  {
+    "case": "dugong-zhl16c 39 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "6.6",
+      "gf0.85": "8.4",
+      "gf1": "10.7",
+    },
+    "published": "9",
+  },
+  {
+    "case": "dugong-zhl16c 42 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "6.1",
+      "gf0.85": "7.6",
+      "gf1": "9.4",
+    },
+    "published": "9",
+  },
+  {
+    "case": "dugong-zhl16c 100 m (Fresh water, GF 100/100)",
+    "ours": {
+      "gf0.7": "4.3",
+      "gf0.85": "4.7",
+      "gf1": "5.1",
+    },
+    "published": "5",
+  },
+  {
+    "case": "dugong-zhl16c 10 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "161.5",
+      "gf0.85": "269.1",
+      "gf1": "473.9",
+    },
+    "published": "268",
+  },
+  {
+    "case": "dugong-zhl16c 12 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "89.6",
+      "gf0.85": "135.3",
+      "gf1": "196.4",
+    },
+    "published": "134",
+  },
+  {
+    "case": "dugong-zhl16c 15 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "50.8",
+      "gf0.85": "72.8",
+      "gf1": "95.0",
+    },
+    "published": "72",
+  },
+  {
+    "case": "dugong-zhl16c 18 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "30.8",
+      "gf0.85": "46.1",
+      "gf1": "62.9",
+    },
+    "published": "45",
+  },
+  {
+    "case": "dugong-zhl16c 21 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "20.5",
+      "gf0.85": "30.8",
+      "gf1": "43.2",
+    },
+    "published": "30",
+  },
+  {
+    "case": "dugong-zhl16c 24 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "15.3",
+      "gf0.85": "22.1",
+      "gf1": "30.8",
+    },
+    "published": "21",
+  },
+  {
+    "case": "dugong-zhl16c 27 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "11.7",
+      "gf0.85": "16.7",
+      "gf1": "23.5",
+    },
+    "published": "16",
+  },
+  {
+    "case": "dugong-zhl16c 30 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "9.6",
+      "gf0.85": "13.7",
+      "gf1": "18.0",
+    },
+    "published": "13",
+  },
+  {
+    "case": "dugong-zhl16c 33 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "8.2",
+      "gf0.85": "11.1",
+      "gf1": "14.9",
+    },
+    "published": "10",
+  },
+  {
+    "case": "dugong-zhl16c 36 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "7.3",
+      "gf0.85": "9.5",
+      "gf1": "12.5",
+    },
+    "published": "8",
+  },
+  {
+    "case": "dugong-zhl16c 39 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "6.6",
+      "gf0.85": "8.4",
+      "gf1": "10.7",
+    },
+    "published": "7",
+  },
+  {
+    "case": "dugong-zhl16c 42 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "6.1",
+      "gf0.85": "7.6",
+      "gf1": "9.4",
+    },
+    "published": "7",
+  },
+  {
+    "case": "dugong-zhl16c 100 m (Fresh water, GF 40/85)",
+    "ours": {
+      "gf0.7": "4.3",
+      "gf0.85": "4.7",
+      "gf1": "5.1",
+    },
+    "published": "4",
+  },
+]
+`;

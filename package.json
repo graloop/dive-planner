@@ -1,0 +1,46 @@
+{
+  "name": "dive-planner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A web dive planner, from air no-deco to trimix decompression dives.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/units",
+    "packages/engine",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @dive-planner/web",
+    "build": "npm run build -w @dive-planner/web",
+    "preview": "npm run preview -w @dive-planner/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "validate": "vitest run --project engine packages/engine/validation",
+    "validation-report": "node packages/engine/validation/report.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "e2e": "npm run e2e -w @dive-planner/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "@vitest/coverage-v8": "^5.0.5",
+    "eslint": "^10.13.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "fast-check": "^4.10.2",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.2",
+    "vitest": "^5.0.5"
+  }
+}
