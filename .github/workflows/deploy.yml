@@ -1,9 +1,8 @@
-# Publishes the app to GitHub Pages from main, after the same checks as CI.
+# Publishes the TypeScript app to GitHub Pages, after the same checks as CI.
+# Manual only: the app is self-hosted, and Pages is not enabled on this repo.
 name: Deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
