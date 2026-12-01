@@ -1,5 +1,5 @@
 'use strict';
-/* global window, document, location, history, Option, confirm, AbortController */
+/* global window, document, location, history, Option, confirm */
 // Dive Planner web UI. Vanilla JS, no build step, works offline on a LAN.
 // The engine works in metres, bar and litres; everything here converts at the
 // edges with the same constants as dive_core::units.
